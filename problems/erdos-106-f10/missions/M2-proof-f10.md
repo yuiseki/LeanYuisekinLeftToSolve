@@ -26,8 +26,11 @@ stable, a Lean project.
 
 1. Literature: locate any written account of Newman's f(5) = 2 and any upper
    bound for f(10) better than sqrt(10). Record exact citations.
-2. Study why the f(17) construction works (a tilted square in a hole of a
-   near-grid) and formulate what would have to happen at n = 10.
+2. Study why the f(17) construction works (a tilted square wedged between
+   two corners in a hole of a near-optimal axis-parallel packing), and state
+   explicitly whether that mechanism is available at n = 10, for every
+   family of packings with sum 3 (the grid plus a vanishing square, the
+   2 + 8 families, and any others found), not only near the 3 x 3 grid.
 3. Do not use the brief's H1: it is false (two squares of side 1/2 and
    eight of side 1/4 give sum 3 far from the grid; see ../README.md). First
    classify, as far as you can, the packings of 10 squares with sum exactly
@@ -35,8 +38,17 @@ stable, a Lean project.
    stability statement covering all of them, state it precisely, try to
    break it with small explicit constructions and M1's data before relying
    on it, and label it as a hypothesis until proved.
-4. Try to prove H2 (a loss estimate for tilted squares) from the brief, or
-   find a counterexample to it.
+4. Do not use the brief's H2 as written: the axis-parallel value is 3,
+   equal to the target, so there is no slack to absorb a loss, and the loss
+   from replacing a wedged tilted square is positive (the f(17)
+   construction is such a case). Instead, state with explicit quantifiers a
+   paired hypothesis before trying to prove it: (a) a loss estimate, for
+   every packing with tilted squares, comparing it with an axis-parallel
+   packing that leaves the corresponding hole; and (b) a deficiency
+   (stability) estimate showing that an axis-parallel packing of 10 squares
+   that leaves such a hole has sum below 3 by at least that loss. Say what
+   about n = 10, as opposed to n = 17, would make (b) dominate (a). Then try
+   to prove or refute it.
 5. Write the result as a list of lemmas with proofs or with the precise gap.
    Mark each lemma proved, conjectured, or refuted.
 
