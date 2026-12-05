@@ -1,6 +1,22 @@
 # Agents
 
-## Research organization (as of 2026-12-05)
+## Research organization (as of 2026-12-06)
+
+| Role | Agent | Model | Reasoning effort |
+|---|---|---|---|
+| Main Agent | Claude Code | Opus 5.5 | Medium |
+| Audit Agent | OpenAI Codex | GPT-6 Luna | Medium |
+| Proof Agent | Google Antigravity | Gemini 4 Neon | Low |
+| Supervisory Agent | OpenAI ChatGPT | GPT-6.2 | High |
+
+The requester changed this assignment on 2026-12-06 to balance usage: the
+Audit Agent and the Proof Agent swapped providers, and the Proof Agent's
+reasoning effort became Low. The Main Agent and the Supervisory Agent are
+unchanged. See "Role change of 2026-12-06" below for the rules that
+apply to work done before the change.
+
+Previous assignment, in force from 2026-12-05 until the change on
+2026-12-06:
 
 | Role | Agent | Model | Reasoning effort |
 |---|---|---|---|
@@ -42,6 +58,53 @@ work on missions; that is the Proof Agent. "Independent reviewer" in older
 records and in `scripts/check_ready.py` means the Audit Agent. External
 readers of this repository on GitHub are not a role, but everything needed
 to audit a decision must be in the repository.
+
+## Role change of 2026-12-06
+
+1. Past records stand. Review records, audit records and approvals made
+   before the change remain valid as they are. Examples are the reviews
+   under `problems/<id>/reviews/` and the audits under `docs/audits/` by
+   Google Antigravity / Gemini 4 Neon as Audit Agent, and the 2026-12-05
+   re-reviews. Their `Reviewer:`, `Auditor:` and author fields, the status
+   lines and the logs are not rewritten. A role name in a past record means
+   the agent that held the role on that record's date, per the tables
+   above.
+2. No agent independently audits its own implementation. This holds for
+   work done before or after the change. In particular, OpenAI Codex
+   (GPT-6 Luna), the Audit Agent from 2026-12-06, does not audit
+   deliverables it implemented as Proof Agent before the change. Who
+   implemented what is taken from the ledger (status lines, audit records),
+   certificate notes and commit messages. Known cases:
+
+   | Deliverable | Implemented by | Source of the attribution |
+   |---|---|---|
+   | LeanGeometricGraphTheory, K28 M0 milestone A (`fe321d2`) and milestone B (`d0a98fb`), already audited PASS | OpenAI Codex / GPT-6 Luna, Proof Agent on 2026-12-05 | `problems/rectilinear-crossing-k28/status.md`, `docs/audits/2026-12-05-k28-m0-milestone-*-audit.md` |
+   | LeanGeometricGraphTheory commits after milestone B, up to `71ecdc6` (allowable-sequence foundations) | the Proof Agent of 2026-12-05, i.e. OpenAI Codex / GPT-6 Luna (inference from the role assignment; the commits do not name the agent) | role table above; commit history |
+   | LeanCirclePacking circle-in-circle lower bounds (Oler's inequality) | GPT-6 Luna Medium, ported with Claude Code | certificate notes on Leaps in Bounds |
+   | LeanSphericalCovering covering lower bounds, N = 9 to 18 | Google Gemini 4 Neon Medium | certificate notes on Leaps in Bounds |
+   | Leaps in Bounds `Proofs/HeilbronnHull.lean` | Claude (Opus 5.5) | certificate notes on Leaps in Bounds |
+
+   If a deliverable implemented by OpenAI Codex before the change needs a
+   new independent audit, OpenAI Codex does not perform it. Neither does
+   OpenAI ChatGPT, which is from the same provider and so is not
+   independent of it. The Main Agent does not perform it either. The
+   requester designates the auditor (for example Google Antigravity, by
+   explicit permission for that audit, since it then acts outside its
+   Proof Agent role). Until then such deliverables keep their existing
+   audit status. A later audit by the new Audit Agent of new work that
+   builds on them covers only the new work.
+3. Google Antigravity, the Proof Agent from 2026-12-06, may implement
+   missions that it approved as Audit Agent before the change. Approving a
+   mission is not auditing an implementation. Its implementations are
+   audited by the Audit Agent under rule 2.
+4. Unchanged by the role change: the research plans, the missions and
+   their approvals, the proof requirements (axioms, `sorry`,
+   `native_decide`, statement faithfulness, certificate rules), the compute
+   staging and resource limits, the prohibitions, and the process check
+   (`scripts/check_ready.py` and its CI). Missions approved before the
+   change keep `Status: READY`. Missions awaiting audit, such as
+   `leaps-heilbronn-convex-position-M1`, go to the new Audit Agent, which
+   is not their author.
 
 ## Mission review and READY
 
