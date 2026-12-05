@@ -14,6 +14,7 @@ Open: 7233 <= cr̄(K_28) <= 7234 (2026-12-05; sources in README).
 | 2026-12-05 | M0 (common Lean foundations, new library LeanGeometricGraphTheory) drafted; DRAFT, awaiting the Audit Agent. |
 | 2026-12-05 | Audit Agent: M0 REVISE (PR #3). M0 revised (acyclicity, isomorphism, one-direction reductions, library boundaries, milestones A to C); DRAFT, back to the Audit Agent. |
 | 2026-12-05 | Audit Agent: M0 APPROVE (PR #4, READY). Proof Agent completed Milestone A in `LeanGeometricGraphTheory` (`fe321d2`); Audit Agent independently verified and accepted Milestone A ([audit record](../../docs/audits/2026-12-05-k28-m0-milestone-a-audit.md)). Milestones B and C unstarted. |
+| 2026-12-05 | Proof Agent completed Milestone B (`UpperBound 28 7234` from Aichholzer's `best028.asc`) in `LeanGeometricGraphTheory` (`d0a98fb`); Audit Agent independently verified and accepted Milestone B ([audit record](../../docs/audits/2026-12-05-k28-m0-milestone-b-audit.md)). Milestone C unstarted. |
 
 ## Mission dependencies (reorganized 2026-12-05)
 
