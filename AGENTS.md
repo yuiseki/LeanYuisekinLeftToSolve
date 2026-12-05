@@ -32,7 +32,9 @@
    (`python3 scripts/check_ready.py hash <mission.md>`). Any edit to the
    mission other than its header `Status:` line—or any edit to dependent
    problem documents (`README.md`, linked `approaches.md`, etc.)—invalidates
-   the review.
+   the review. Only the single header line starting with `Status:` is excluded
+   from the hash: change that line alone, keep it on one line in new missions,
+   and do not touch any continuation line.
 4. CI ([.github/workflows/mission-process.yml](.github/workflows/mission-process.yml))
    enforces only this process (header integrity, `READY`/`ACTIVE` gating,
    mission + dependent-document hash binding, substantive review sections

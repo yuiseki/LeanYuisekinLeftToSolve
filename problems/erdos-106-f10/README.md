@@ -97,9 +97,12 @@ Independent.
    statement must cover every packing with sum 3 (the grid plus a vanishing
    square, the 2 + 8 packing above, and any others), is itself a hypothesis
    to be tested, and may not be assumed as a premise of a proof.
-2. H2: replacing a tilted square by the largest axis-parallel square in its
-   hole loses at most a computable amount, and the axis-parallel bound has
-   enough slack at n = 10 to absorb it.
+2. H2 (restated 2026-12-05 after the independent review of M2): the
+   original wording ("the axis-parallel bound has enough slack at n = 10")
+   is vacuous, since the axis-parallel value is 3, equal to the target. The
+   hypothesis must pair a loss estimate for replacing tilted squares with a
+   deficiency estimate for axis-parallel packings that leave the
+   corresponding hole; see M2 task 4.
 
 ## Continue / stop conditions
 

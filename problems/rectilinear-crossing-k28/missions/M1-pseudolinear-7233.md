@@ -3,7 +3,7 @@
 Problem: [rectilinear-crossing-k28](../README.md)
 Written: 2026-12-05 by the main agent
 Revised: 2026-12-05 after the audit in [PR #1](https://github.com/yuiseki/LeanYuisekinLeftToSolve/pull/1)
-Status: DRAFT. Not to be handed out until an independent review is recorded
+Status: DRAFT. Previously approved in [../reviews/M1-pseudolinear-7233.md](../reviews/M1-pseudolinear-7233.md) under the mission-only hash; re-review required under dependent-document hashing
 (see [AGENTS.md](../../../AGENTS.md#mission-review-and-ready)).
 
 ## Goal
