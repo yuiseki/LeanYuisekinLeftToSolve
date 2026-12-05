@@ -3,7 +3,7 @@
 Problem: [erdos-106-f10](../README.md)
 Written: 2026-12-05 by the main agent
 Revised: 2026-12-05 after the audit in [PR #1](https://github.com/yuiseki/LeanYuisekinLeftToSolve/pull/1)
-Status: DRAFT. Not to be handed out until an independent review is recorded
+Status: READY. Approved in [../reviews/M2-proof-f10.md](../reviews/M2-proof-f10.md)
 (see [AGENTS.md](../../../AGENTS.md#mission-review-and-ready)).
 
 ## Goal

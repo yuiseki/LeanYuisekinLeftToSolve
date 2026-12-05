@@ -10,3 +10,4 @@ claimed solved in 2026 preprints, not refereed.
 | Date | Event |
 |---|---|
 | 2026-12-05 | Brief written; missions M1, M2 drafted; state READY. |
+| 2026-12-05 | M1, M2 revised after PR #1 audit to DRAFT (awaiting independent review); ledger state INVESTIGATING. |
