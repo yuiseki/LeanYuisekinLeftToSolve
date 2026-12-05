@@ -27,7 +27,8 @@
 |---|---|
 | DISCOVERED | Seen in a source, not yet checked. |
 | INVESTIGATING | Literature and statement under study. |
-| READY | Brief and at least one mission written; research can start. |
+| BRIEFED | Brief and missions written; missions DRAFT, awaiting independent review. |
+| READY | At least one mission has an approving independent review (see AGENTS.md); research can start. |
 | ACTIVE | A spare agent is working on a mission. |
 | BLOCKED | A specific obstacle is recorded. |
 | PARKED | Set aside for now, with the reason and what would reopen it. |

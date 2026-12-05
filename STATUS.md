@@ -18,7 +18,6 @@ agent yet.
 | 2 | [tammes-17](problems/tammes-17/) | Open, the first N not claimed; the method (irreducible contact graphs) has just worked at 15 and 16. Strong asset fit (LeanGeodesy spherical codes, LeanSphericalCovering spherical triangulation and interval arithmetic). Auditing 15 and 16 is useful in itself. | Graph counts at 17; reliance on unrefereed 2026 pipelines. |
 | 3 | [erdos-106-f10](problems/erdos-106-f10/) | Open, the last case of Erdős 106's question after f(17) > 4; a finite question with exact LP structure for fixed angles; either a construction or a proof resolves it. | Searches so far found nothing above 3, and a proof must control tilted squares, which defeated the analogous claim at 17. |
 | - | [circle-in-circle-21](problems/circle-in-circle-21/) | Investigating: cost of the 2026 methods at 21. | Compute scale. |
-| - | [unit-distance-22](problems/unit-distance-22/) | Investigating: two unrefereed claims of u(22) = 60 to audit. | Probably already resolved. |
 
 ## Selection reasons in brief
 
@@ -50,7 +49,8 @@ None.
 
 ## Open items for the main agent
 
-- unit-distance-22: audit the claims' certificates (small).
+- unit-distance-22: PARKED (two independent unrefereed computations claim u = 60; an audit would not resolve anything open).
+- Next briefs, from the second sweep: circle-in-circle-21, spherical-covering-9, circle-in-square-34 and -35.
 - circle-in-circle-21: measure the 2026 branch-and-bound methods' cost.
 - Second sweep: re-check the DISCOVERED rows on the web, starting with
   spherical-covering-9 and circle-in-square-34.
