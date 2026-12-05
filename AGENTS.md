@@ -1,34 +1,60 @@
 # Agents
 
-## Roles
+## Research organization (as of 2026-12-05)
 
-- Main agent (topic scout). Surveys sources, checks that problems are really
-  open, evaluates and selects topics, writes research briefs and missions,
-  keeps the ledger. It does not prove, search numerically at length, or
-  implement Lean code, and it does not change the existing Lean libraries.
-- Spare agents (researchers). Each takes one mission from
-  `problems/<id>/missions/`, works in the repository the mission names (an
-  existing library or a dedicated research repository), and reports back
-  results with commit SHAs. They do not edit the ledger beyond the status
-  lines the mission asks them to update.
-- Mission reviewer (independent agent). A capable agent other than the
-  mission's author, started without the author's conclusions, that judges
-  the mathematics of a mission and writes a review record (see below).
-- Reviewer (external). Reads this repository on GitHub. Everything needed to
-  audit a decision must be in the repository.
+| Role | Agent | Model | Reasoning effort |
+|---|---|---|---|
+| Main Agent | Claude Code | Opus 5.5 | Medium |
+| Audit Agent | Google Antigravity | Gemini 4 Neon | Medium |
+| Proof Agent | OpenAI Codex | GPT-6 Luna | Medium |
+| Supervisory Agent | OpenAI ChatGPT | GPT-6.2 | High |
+
+Responsibilities:
+
+- Main Agent: searches for open problems, maintains the ledger, and writes
+  research briefs and missions. It does not prove, search numerically at
+  length, or implement Lean code, and it does not change the existing Lean
+  libraries. It does not approve its own missions.
+- Audit Agent: independently audits and approves the ledger and the
+  research missions. Its review records are the only basis for marking a
+  mission READY.
+- Proof Agent: carries out mathematical research, proof search and Lean
+  formalization on approved (READY) missions, in the repository each
+  mission names, and reports results with commit SHAs. It does not edit the
+  ledger beyond the status lines a mission asks it to update.
+- Supervisory Agent: research strategy, audit of deliverables, coordination
+  between agents, and advice to the requester.
+
+The human requester holds the final decision on everything.
+
+No agent performs another role without the requester's permission. In
+particular, the Main Agent does not start its own subagents to audit or
+approve missions or to prove results: agents of the same provider share
+blind spots, which is why the roles are split across providers. The Main
+Agent may use subagents only for preparatory survey work (reading
+literature and web pages), and their findings never replace an audit.
+
+The model assignments are the current operating policy and can be changed
+by the requester.
+
+Older documents in this repository say "spare agents" for the agents that
+work on missions; that is the Proof Agent. "Independent reviewer" in older
+records and in `scripts/check_ready.py` means the Audit Agent. External
+readers of this repository on GitHub are not a role, but everything needed
+to audit a decision must be in the repository.
 
 ## Mission review and READY
 
-1. The main agent writes missions with `Status: DRAFT`. It does not approve
+1. The Main Agent writes missions with `Status: DRAFT`. It does not approve
    its own missions.
 2. Mathematical judgment (reductions, completeness of enumerations, kind and
    exactness of certificates, use of unproved hypotheses, budget design) is
-   made by an independent mission reviewer, recorded at
+   made by the Audit Agent, recorded at
    `problems/<id>/reviews/<mission-stem>.md` from
    [templates/mission-review.md](templates/mission-review.md).
 3. A mission may be marked `Status: READY` (or `Status: ACTIVE`) and handed
-   out only when its review has `Verdict: APPROVE`, names a reviewer other
-   than the author, and records the mission's current hash
+   to the Proof Agent only when its review is by the Audit Agent, has
+   `Verdict: APPROVE`, names a reviewer other than the author, and records the mission's current hash
    (`python3 scripts/check_ready.py hash <mission.md>`). Any edit to the
    mission other than its header `Status:` line—or any edit to dependent
    problem documents (`README.md`, linked `approaches.md`, etc.)—invalidates
@@ -44,8 +70,12 @@
    What CI cannot guarantee mechanically: reviewer identity authenticity
    (`Reviewer != Author` is a string check), mathematical soundness of prose
    or proofs, accuracy of external citations, or compute-budget realism.
-   Those rely on running a genuinely independent reviewer and auditing Git
-   history.
+   Those rely on the Audit Agent being a different provider from the
+   author, and on auditing Git history.
+   Record of 2026-12-05: review records written that day by a Claude
+   subagent started by the Main Agent were same-provider pre-checks, not
+   audits. They were superseded by the Audit Agent's re-reviews merged in
+   PR #1 (`d878d78`) and never count as approval.
 5. Compute is staged: every mission starts with a Stage 0 pilot of at most
    10 CPU-hours that measures cost; larger runs need the requester's approval
    based on the measurement.
