@@ -85,9 +85,18 @@ Independent.
 
 ## First hypotheses to test
 
-1. H1: any packing of 10 squares with sum > 3 - ε for small ε is close to
-   the 3 x 3 grid plus one square of side near 0 (stability). If true, a
-   local analysis around the grid suffices for the proof.
+1. H1 (withdrawn 2026-12-05, false as stated): "any packing of 10 squares
+   with sum > 3 - ε for small ε is close to the 3 x 3 grid plus one square
+   of side near 0". Counterexample (fact, elementary check): two squares of
+   side 1/2 tiling [0, 1] x [0, 1/2] and eight squares of side 1/4 tiling
+   [0, 1] x [1/2, 1] as a 4 x 2 grid. They pack 10 squares with side sum
+   exactly 3, and the two large sides differ from 1/3 by 1/6. Found by the
+   audit in [PR #1](https://github.com/yuiseki/LeanYuisekinLeftToSolve/pull/1).
+   Consequence: packings with sum 3 are not unique, so a proof cannot be a
+   local analysis around the grid alone. Any replacement stability
+   statement must cover every packing with sum 3 (the grid plus a vanishing
+   square, the 2 + 8 packing above, and any others), is itself a hypothesis
+   to be tested, and may not be assumed as a premise of a proof.
 2. H2: replacing a tilted square by the largest axis-parallel square in its
    hole loses at most a computable amount, and the axis-parallel bound has
    enough slack at n = 10 to absorb it.
@@ -95,11 +104,13 @@ Independent.
 ## Continue / stop conditions
 
 - Stop M1 after its budget if nothing above 3 appears, recording the
-  structures searched (this strengthens H1 heuristically, nothing more).
+  structures searched and every distinct packing family with sum 3 found
+  (heuristic evidence only, not a proof of anything).
 - If M2 finds Newman's argument and it does not extend, record why and park
   the proof line.
 
 ## Facts vs inferences
 
 Inferences: absence of a better upper bound than sqrt(10); the explanation of
-why searches fail at n = 10; H1 and H2.
+why searches fail at n = 10; H2. H1 was an inference and has been refuted
+(see above).

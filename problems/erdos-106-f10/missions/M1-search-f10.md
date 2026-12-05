@@ -2,6 +2,9 @@
 
 Problem: [erdos-106-f10](../README.md)
 Written: 2026-12-05 by the main agent
+Revised: 2026-12-05 after the audit in [PR #1](https://github.com/yuiseki/LeanYuisekinLeftToSolve/pull/1)
+Status: DRAFT. Not to be handed out until an independent review is recorded
+(see [AGENTS.md](../../../AGENTS.md#mission-review-and-ready)).
 
 ## Goal
 
@@ -32,6 +35,11 @@ Create `yuiseki/Erdos106SquarePacking` (public): search code, data, logs.
    constructions for f(k^2 + 2c + 1), 2 x 2 or 2 x 3 blocks with leftovers.
 4. Keep the top configurations per type and their LP duals (which constraint
    is binding).
+5. Record every distinct packing family with side sum exactly 3 that the
+   search meets (the 3 x 3 grid plus a vanishing square, two squares of
+   side 1/2 plus eight of side 1/4, and any others). Packings with sum 3
+   are not unique (see the withdrawn H1 in ../README.md), so a run that
+   ends near sum 3 must not be read as "near the grid".
 
 ## Mathematical success condition
 
@@ -45,8 +53,14 @@ the code and data public.
 
 ## Stop conditions
 
-About 300 CPU-hours without a packing above 3: stop, report the best value per
-type and the binding-constraint patterns (input for M2's H1).
+- Stage 0 (pilot, at most 10 CPU-hours): tasks 1 and a small slice of
+  task 2. Report the measured throughput (LP solves per CPU-hour, types
+  covered) and an estimate for the full enumeration before going further.
+- Larger runs only after the requester approves a budget based on the
+  pilot measurement. No budget figure in this mission is a prior estimate.
+- At the end of the approved budget without a packing above 3: stop, report
+  the best value per type, the binding-constraint patterns and the sum-3
+  families found (input for M2).
 
 ## Reporting
 

@@ -2,6 +2,9 @@
 
 Problem: [tammes-17](../README.md)
 Written: 2026-12-05 by the main agent
+Revised: 2026-12-05 after the audit in [PR #1](https://github.com/yuiseki/LeanYuisekinLeftToSolve/pull/1)
+Status: DRAFT. Not to be handed out until an independent review is recorded
+(see [AGENTS.md](../../../AGENTS.md#mission-review-and-ready)).
 
 ## Goal
 
@@ -45,8 +48,12 @@ of at least the graph enumeration step.
 
 ## Stop conditions
 
-If the code is unavailable or does not run after reasonable effort, report
-and switch to a paper-only audit.
+- If the code is unavailable or does not run after reasonable effort,
+  report and switch to a paper-only audit.
+- Stage 0 (pilot, at most 10 CPU-hours): obtain the material and re-run the
+  N = 13 and 14 controls. Report the measured cost and an estimate for
+  re-running N = 15 and 16. Larger runs only after the requester approves a
+  budget based on that measurement.
 
 ## Reporting
 

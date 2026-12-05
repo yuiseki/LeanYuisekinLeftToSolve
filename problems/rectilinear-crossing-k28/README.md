@@ -112,9 +112,14 @@ M1 and M2 are independent; M3 benefits from M1's findings but can start.
 
 - Stop the search (M2) after its compute budget with no improvement; record
   the explored neighbourhoods.
-- If M1 finds a pseudolinear 7233 drawing that is not realizable, M3's
-  k-edge route is dead and the problem needs a realizability argument; park
-  until a mission can address it.
+- If M1 finds a pseudolinear 7233 drawing, M3's route through inequalities
+  valid for all pseudolinear drawings is dead. One stretchable 7233 drawing
+  settles cr̄ = 7233; one non-stretchable drawing settles nothing, since
+  another may be stretchable (corrected 2026-12-05 after the audit in
+  [PR #1](https://github.com/yuiseki/LeanYuisekinLeftToSolve/pull/1)). The
+  7234 side would then need all 7233 pseudolinear drawings enumerated and
+  shown non-stretchable, or a realizability argument; park until a mission
+  can address it.
 - If M1 shows that no pseudolinear 7233 drawing exists, the problem is
   resolved (cr̄ = 7234) modulo writing the proof; this becomes the main line.
 

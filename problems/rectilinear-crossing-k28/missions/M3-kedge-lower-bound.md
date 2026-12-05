@@ -2,6 +2,9 @@
 
 Problem: [rectilinear-crossing-k28](../README.md)
 Written: 2026-12-05 by the main agent
+Revised: 2026-12-05 after the audit in [PR #1](https://github.com/yuiseki/LeanYuisekinLeftToSolve/pull/1)
+Status: DRAFT. Not to be handed out until an independent review is recorded
+(see [AGENTS.md](../../../AGENTS.md#mission-review-and-ready)).
 
 ## Goal
 
@@ -40,14 +43,27 @@ crossings, written so that it can be formalized.
 
 ## Verification
 
-Exact rational/integer LP certificates (dual solutions) for every LP claim; an
-independent re-derivation of each new inequality.
+- LP relaxation bounds: exact rational dual solutions. These certify only
+  the bound of the continuous relaxation.
+- Integer claims (the integer optimum is 7233; the list of all optimal
+  integer vectors is complete): an exact integer method with a checkable
+  record, for example exact rational branch and bound with a verified
+  certificate (such as VIPR from exact SCIP), or a written argument. LP
+  duals alone are not accepted for these claims.
+- Each new inequality: a proof, and a statement of the class it holds for
+  (all allowable sequences, or only realizable point sets). An inequality
+  that uses realizability must say where.
+- Independent re-derivation of each new inequality by a second agent.
 
 ## Stop conditions
 
-If M1 finds a pseudolinear 7233 drawing, stop: inequalities valid for
-pseudolinear drawings cannot succeed. Otherwise stop after the known
-inequality families are exhausted, and report the optimal vectors.
+- If M1 finds a pseudolinear 7233 drawing, stop work on inequalities valid
+  for all pseudolinear drawings: they cannot succeed. Only inequalities that
+  use realizability remain possible; report before continuing.
+- Otherwise stop after the known inequality families are exhausted, and
+  report the optimal vectors.
+- Computation: Stage 0 pilot of at most 10 CPU-hours; more only with the
+  requester's approval based on the pilot.
 
 ## Reporting
 

@@ -2,6 +2,9 @@
 
 Problem: [rectilinear-crossing-k28](../README.md)
 Written: 2026-12-05 by the main agent
+Revised: 2026-12-05 after the audit in [PR #1](https://github.com/yuiseki/LeanYuisekinLeftToSolve/pull/1)
+Status: DRAFT. Not to be handed out until an independent review is recorded
+(see [AGENTS.md](../../../AGENTS.md#mission-review-and-ready)).
 
 ## Goal
 
@@ -49,8 +52,14 @@ published. If found, a Lean `decide`-style check of the count is a follow-up.
 
 ## Stop conditions
 
-About 500 CPU-hours without a 7233 set: stop and report the structures
-explored, the number of distinct 7234 sets and their k-edge vectors.
+- Stage 0 (pilot, at most 10 CPU-hours): tasks 1 and 2 and a short run of
+  each structure in task 3. Report measured moves per CPU-hour, the exact
+  number of cells in (iii), and a budget proposal with its basis.
+- Larger runs only after the requester approves a budget based on the
+  pilot.
+- At the end of the approved budget without a 7233 set: stop and report the
+  structures explored, the number of distinct 7234 sets and their k-edge
+  vectors. A failed search is evidence, not a proof of 7234.
 
 ## Reporting
 
