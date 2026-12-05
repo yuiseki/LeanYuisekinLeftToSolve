@@ -26,7 +26,7 @@ pre-verification: [surveys/2026-12-06-leaps-preverification.md](surveys/2026-12-
 | Id | Target | Constants | Our state | Notes |
 |---|---|---:|---|---|
 | [leaps-map-folding-blocks](problems/leaps-map-folding-blocks/) | Map folding upper bounds below (mn)! | 38 | READY | block decomposition; all 38 integers verified; M1 approved by Audit Agent (Lunnon 1971 check required before submission) |
-| [leaps-heilbronn-convex-position](problems/leaps-heilbronn-convex-position/) | Heilbronn square and triangle, n = 9 to 36 | 56 | BRIEFED | Trela's 32/h³ and 27/h³ verified; M1 REVISE by Audit Agent (PR #174 overlap on square 9..35; square n=9,10 ledger reconciliation; 29 un-overlapped candidates) |
+| [leaps-heilbronn-convex-position](problems/leaps-heilbronn-convex-position/) | Heilbronn square n = 10 to 36, triangle n = 9 to 36 | 55 | BRIEFED | Trela's 32/h³ and 27/h³ verified; M1 REVISE by Audit Agent, revised 2026-12-06 (square 9 excluded, square 10 conditional, PR #174 is our own note-only PR and adds no literature row; 54 firm + 1 conditional); DRAFT, re-audit pending |
 | [leaps-spherical-covering-19-30](problems/leaps-spherical-covering-19-30/) | Spherical covering lower bounds, N = 19 to 30 | 12 | READY | integer-degree method; all 12 secant/angle checks verified; M1 approved by Audit Agent |
 
 ## Discovered, not yet investigated

@@ -319,3 +319,29 @@ is ours (class A).
 The existing problem plans (K28, Tammes 17, Erdős 106, circle-in-circle
 21) are unchanged. The three new missions are DRAFT and await the Audit
 Agent.
+
+## Update after the Audit Agent's review (2026-12-06)
+
+The audit (PR #7) approved R2 and R3 and returned R1 with REVISE.
+
+R1 changes:
+
+- Square n = 9 is excluded. H(9) is solved, with a Lean proof registered on
+  Palomar (PALOMAR-2026-11-20-000006), as already recorded in PROBLEMS.md.
+- Square n = 10 is conditional. Optimality was claimed in 2026 by
+  arXiv:2603.11107 v2 and aixiv 2611.00609, and neither is a literature
+  upper bound on the site. If one is added with an earlier date, the n = 10
+  certificates stop counting, including our 2026-11-30 one.
+- Upstream PR #174 is the requester's own pull request. Its current diff
+  touches only `notes/heilbronn-square.md`, where it keeps the square
+  derivation for n = 9..35 as a pending result. The maintainer asked for
+  Lean certificates instead of literature rows, to keep the credit with the
+  derivation's authors, and the rows were removed.
+- Re-checked against `scripts/process_data.py`: notes are not data, so
+  merging the PR adds no bound and does not by itself remove any candidate.
+  The audit's count of 29 assumed literature rows.
+- The remaining risks are a literature row added later, or another
+  contributor certifying first, since the note is public. The revised M1
+  checks both before submission.
+- Candidates are now 54 firm (square 11..36, triangle 9..36) and 1
+  conditional (square 10).

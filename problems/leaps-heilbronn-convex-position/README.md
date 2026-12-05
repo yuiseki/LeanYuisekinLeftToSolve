@@ -8,12 +8,28 @@ temporary priority on 2026-12-06.
 ## Target
 
 Leaps in Bounds families "Heilbronn triangle problem in a square"
-(`heilbronn-square-n`, n = 9 to 36) and "Heilbronn triangle problem in a
-triangle" (`heilbronn-triangle-n`, n = 9 to 36): 56 constants. Current upper
-bounds are our `Proofs/HeilbronnHull.lean` certificates of 2026-11-30 (and
-Kung 1970 for square n = 9), from the bound
-max over h of min(1/(2n − h − 2), 8/h²) (square) or 9/h² (triangle).
+(`heilbronn-square-n`) and "Heilbronn triangle problem in a triangle"
+(`heilbronn-triangle-n`). Current upper bounds are our
+`Proofs/HeilbronnHull.lean` certificates of 2026-11-30 (and Kung 1970 for
+square n = 9), from max over h of min(1/(2n − h − 2), 8/h²) (square) or
+9/h² (triangle). Upstream 50fe7c0, 2026-12-05.
 
+## Candidates (re-evaluated 2026-12-06 after the audit)
+
+| Group | Constants | Count | External status | Counted as |
+|---|---|---:|---|---|
+| Square n = 9 | heilbronn-square-9 | 0 | solved: Palomar PALOMAR-2026-11-20-000006 proves H(9) = (9√65 − 55)/320 in Lean ([PROBLEMS.md](../../PROBLEMS.md), excluded) | excluded |
+| Square n = 10 | heilbronn-square-10 | 1 | claimed optimal in 2026: arXiv:2603.11107 v2 (MINLP certification) and aixiv 2611.00609 (computer-assisted proof, 2026-11-13); neither is a literature upper bound on the site as of 50fe7c0 ([PROBLEMS.md](../../PROBLEMS.md), parked) | conditional: counts only while no such literature row exists; if one dated before the certificate is added, both the new certificate and our 2026-11-30 certificate for n = 10 stop counting |
+| Square n = 11..36 | heilbronn-square-11 to -36 | 26 | n = 11..35 are derived in the note of our own PR #174 (no literature rows); n = 36 is in no source | firm, subject to the pre-submission checks of M1 |
+| Triangle n = 9..36 | heilbronn-triangle-9 to -36 | 28 | no claim known to the ledger (triangle n = 8 is parked as claimed) | firm, subject to the pre-submission checks of M1 |
+
+Total: 54 firm and 1 conditional New-bound candidates. The first survey's
+56 included square n = 9.
+
+The audit review counted 29 (triangle 28 plus square 36), on the view that
+a merge of PR #174 would remove square n = 9..35. That view assumed literature
+rows. PR #174 is now note-only, and notes are not data on the site; see M1,
+"Relation to upstream PR #174".
 ## Statement used
 
 `formal/LeapsInBounds/Statements/Heilbronn.lean` (trusted): `UpperBound K n
@@ -30,8 +46,10 @@ With h hull vertices, all triangles of area at least b:
 
 H(n) is at most the maximum over h = 3..n. The third term is Trela's bound
 for points in convex position (arXiv:2611.33233, Theorems 1.1, 2.2, 3.1).
-Exact rational values for all 56 constants are in
+The triangle case uses an asymmetric gauge and needs counterclockwise
+orientation (see M1). Exact rational values are in
 [../../surveys/data/2026-12-06-preverification/heilbronn_bounds.tsv](../../surveys/data/2026-12-06-preverification/heilbronn_bounds.tsv).
+The square n = 9 row there is not a candidate.
 
 ## Evidence so far
 
