@@ -30,7 +30,9 @@ They count only as steps towards resolving an open problem.
 
 ## Current research targets
 
-See [STATUS.md](STATUS.md).
+Ready for research (2026-12-05): the rectilinear crossing number of K28,
+the Tammes problem for 17 points, and Erdős Problem 106 at n = 10. See
+[STATUS.md](STATUS.md).
 
 ## License
 

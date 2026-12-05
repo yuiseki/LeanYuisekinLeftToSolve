@@ -9,6 +9,7 @@ Each survey records the version it read. Versions used so far:
 | daniel-munro/leaps-in-bounds (leapsinbounds.org) | local fork, `upstream/main` | 24de565069f4b826fc3807fa44330567146a90ed (2026-12-05) |
 | Erdős Problems, https://www.erdosproblems.com/ | web | retrieval dates in each survey |
 | Open Problem Garden, http://www.openproblemgarden.org/ | web | retrieval dates in each survey |
+| Web checks (arXiv, Zenodo, GitHub, erdosproblems.com, TheoremDB, Palomar, OEIS, project sites) | TinyFish search and fetch | retrieval date 2026-12-05 unless stated; see surveys/2026-12-05-shortlist-verification.md |
 | Original papers and surveys | cited per problem | bibliographic data per problem |
 
 ## Cautions
