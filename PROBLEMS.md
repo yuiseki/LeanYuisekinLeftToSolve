@@ -12,9 +12,9 @@ Last updated: 2026-12-05 (second sweep applied).
 
 | Id | Problem | Area | Math status | Our state | Notes |
 |---|---|---|---|---|---|
-| [rectilinear-crossing-k28](problems/rectilinear-crossing-k28/) | Is cr̄(K28) 7233 or 7234? | geometric graphs, crossings | open | BRIEFED | gap 1; M1, M2 approved under prior mission-only hash (re-review needed under dependent-doc hash); M3 revised, awaiting re-review |
-| [erdos-106-f10](problems/erdos-106-f10/) | Is f(10) = 3 (squares in a square, side sum)? | packing | open | BRIEFED | last case of Erdős 106's question after f(17) > 4; M1 approved under prior hash and README.md edited in 4a9eac3 (re-review needed); M2 revised, awaiting re-review; H1 withdrawn |
-| [tammes-17](problems/tammes-17/) | Tammes problem, 17 points | spherical codes | open | BRIEFED | 15, 16 claimed 2026; M1 approved under prior mission-only hash (re-review needed under dependent-doc hash); M2 revised, awaiting re-review |
+| [rectilinear-crossing-k28](problems/rectilinear-crossing-k28/) | Is cr̄(K28) 7233 or 7234? | geometric graphs, crossings | open | READY | gap 1; M1, M2, M3 approved by independent review |
+| [erdos-106-f10](problems/erdos-106-f10/) | Is f(10) = 3 (squares in a square, side sum)? | packing | open | READY | last case of Erdős 106's question after f(17) > 4; M1, M2 approved by independent review; H1 withdrawn |
+| [tammes-17](problems/tammes-17/) | Tammes problem, 17 points | spherical codes | open | READY | 15, 16 claimed 2026; M1 approved; M2 REVISE (candidate disproof vs. complete resolution conflation) |
 | [circle-in-circle-21](problems/circle-in-circle-21/) | 21 unit circles in a circle | packing | open | INVESTIGATING | 2026 method public and cheap (exact rational branch and bound, minutes for 15 to 20); nothing on 21 yet; next brief |
 
 ## Discovered, not yet investigated

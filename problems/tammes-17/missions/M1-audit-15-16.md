@@ -3,7 +3,7 @@
 Problem: [tammes-17](../README.md)
 Written: 2026-12-05 by the main agent
 Revised: 2026-12-05 after the audit in [PR #1](https://github.com/yuiseki/LeanYuisekinLeftToSolve/pull/1)
-Status: DRAFT. Previously approved in [../reviews/M1-audit-15-16.md](../reviews/M1-audit-15-16.md) under the mission-only hash; re-review required under dependent-document hashing
+Status: READY. Approved in [../reviews/M1-audit-15-16.md](../reviews/M1-audit-15-16.md)
 (see [AGENTS.md](../../../AGENTS.md#mission-review-and-ready)).
 
 ## Goal

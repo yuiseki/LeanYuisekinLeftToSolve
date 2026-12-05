@@ -3,7 +3,7 @@
 Problem: [erdos-106-f10](../README.md)
 Written: 2026-12-05 by the main agent
 Revised: 2026-12-05 after the audit in [PR #1](https://github.com/yuiseki/LeanYuisekinLeftToSolve/pull/1)
-Status: DRAFT. Previously approved in [../reviews/M1-search-f10.md](../reviews/M1-search-f10.md) under the mission-only hash; re-review required under dependent-document hashing (and after `../README.md` changed in `4a9eac3`)
+Status: READY. Approved in [../reviews/M1-search-f10.md](../reviews/M1-search-f10.md); read its non-blocking notes first
 (see [AGENTS.md](../../../AGENTS.md#mission-review-and-ready)).
 
 ## Goal
