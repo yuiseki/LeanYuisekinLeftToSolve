@@ -27,21 +27,23 @@ splits into independent missions. Not chosen: problems claimed in 2026 (to be
 revisited only if an audit fails), problems with an active external project
 and no route to exactness (s(20)), asymptotic problems without a route.
 
-## Missions (all DRAFT, awaiting independent review)
+## Missions
 
 Revised on 2026-12-05 after the audit in
-[PR #1](https://github.com/yuiseki/LeanYuisekinLeftToSolve/pull/1). None is
-READY; see [AGENTS.md](AGENTS.md#mission-review-and-ready).
+[PR #1](https://github.com/yuiseki/LeanYuisekinLeftToSolve/pull/1), then
+reviewed by an independent reviewing agent (records in `problems/<id>/reviews/`).
+Rules: [AGENTS.md](AGENTS.md#mission-review-and-ready). Nothing has been
+handed out yet.
 
-| Mission | Problem | Depends on |
-|---|---|---|
-| [M1 pseudolinear 7233](problems/rectilinear-crossing-k28/missions/M1-pseudolinear-7233.md) | rectilinear-crossing-k28 | - |
-| [M2 point-set search](problems/rectilinear-crossing-k28/missions/M2-point-set-search.md) | rectilinear-crossing-k28 | - |
-| [M3 k-edge lower bound](problems/rectilinear-crossing-k28/missions/M3-kedge-lower-bound.md) | rectilinear-crossing-k28 | M1 (stop condition) |
-| [M1 audit 15, 16](problems/tammes-17/missions/M1-audit-15-16.md) | tammes-17 | - |
-| [M2 contact graphs 17](problems/tammes-17/missions/M2-contact-graphs-17.md) | tammes-17 | M1 (pipeline) |
-| [M1 search f(10)](problems/erdos-106-f10/missions/M1-search-f10.md) | erdos-106-f10 | - |
-| [M2 proof f(10)](problems/erdos-106-f10/missions/M2-proof-f10.md) | erdos-106-f10 | - |
+| Mission | Problem | State | Review |
+|---|---|---|---|
+| [M1 pseudolinear 7233](problems/rectilinear-crossing-k28/missions/M1-pseudolinear-7233.md) | rectilinear-crossing-k28 | READY | [APPROVE](problems/rectilinear-crossing-k28/reviews/M1-pseudolinear-7233.md) |
+| [M2 point-set search](problems/rectilinear-crossing-k28/missions/M2-point-set-search.md) | rectilinear-crossing-k28 | READY | [APPROVE](problems/rectilinear-crossing-k28/reviews/M2-point-set-search.md) |
+| [M3 k-edge lower bound](problems/rectilinear-crossing-k28/missions/M3-kedge-lower-bound.md) | rectilinear-crossing-k28 | DRAFT | [REVISE](problems/rectilinear-crossing-k28/reviews/M3-kedge-lower-bound.md) |
+| [M1 audit 15, 16](problems/tammes-17/missions/M1-audit-15-16.md) | tammes-17 | READY | [APPROVE](problems/tammes-17/reviews/M1-audit-15-16.md) |
+| [M2 contact graphs 17](problems/tammes-17/missions/M2-contact-graphs-17.md) | tammes-17 | DRAFT | [REVISE](problems/tammes-17/reviews/M2-contact-graphs-17.md) |
+| [M1 search f(10)](problems/erdos-106-f10/missions/M1-search-f10.md) | erdos-106-f10 | READY | [APPROVE](problems/erdos-106-f10/reviews/M1-search-f10.md) |
+| [M2 proof f(10)](problems/erdos-106-f10/missions/M2-proof-f10.md) | erdos-106-f10 | DRAFT | [REVISE](problems/erdos-106-f10/reviews/M2-proof-f10.md) |
 
 ## Research in progress
 

@@ -30,7 +30,9 @@
    review has `Verdict: APPROVE`, names a reviewer other than the author, and
    records the mission's current hash (`python3 scripts/check_ready.py hash
    <mission.md>`). Any edit other than the Status line invalidates the
-   review.
+   review. Only the single line starting with `Status:` is excluded from the
+   hash: change that line alone, keep it on one line in new missions, and do
+   not touch any continuation line.
 4. CI ([.github/workflows/mission-process.yml](.github/workflows/mission-process.yml))
    enforces only this process. It makes no mathematical judgment and must
    not be extended with pattern checks on mission wording.
