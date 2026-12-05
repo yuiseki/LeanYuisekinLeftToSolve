@@ -16,6 +16,12 @@ current bounds are in
 [data/2026-12-06-leaps-open-targets.tsv](data/2026-12-06-leaps-open-targets.tsv)
 (Leaps in Bounds data, MIT License).
 
+Update (same day): the routes were pre-verified in
+[2026-12-06-leaps-preverification.md](2026-12-06-leaps-preverification.md).
+R1 now uses Trela's convex-position bound (32/h³, 27/h³), which is stronger
+than the sine bound below. All 106 candidates of R1 to R3 were checked.
+Sections 4 to 6 below are kept as written.
+
 Facts and inferences are separated: every number in sections 1 to 3 was read
 from the data or the code. The estimates in sections 4 to 6 are mine. They
 are marked as estimates and must be checked by the Audit Agent and in

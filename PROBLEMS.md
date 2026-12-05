@@ -6,7 +6,7 @@ our own progress. Sources for each row are in `problems/<id>/` (for rows with
 a brief), in [surveys/2026-12-05-shortlist-verification.md](surveys/2026-12-05-shortlist-verification.md),
 or in [surveys/2026-12-05-breadth-survey.md](surveys/2026-12-05-breadth-survey.md).
 
-Last updated: 2026-12-05 (second sweep applied).
+Last updated: 2026-12-06 (Leaps in Bounds campaigns added).
 
 ## Briefed
 
@@ -16,6 +16,18 @@ Last updated: 2026-12-05 (second sweep applied).
 | [erdos-106-f10](problems/erdos-106-f10/) | Is f(10) = 3 (squares in a square, side sum)? | packing | open | READY | last case of Erdős 106's question after f(17) > 4; M1, M2 approved by independent review; H1 withdrawn |
 | [tammes-17](problems/tammes-17/) | Tammes problem, 17 points | spherical codes | open | READY | 15, 16 claimed 2026; M1 approved; M2 REVISE (candidate disproof vs. complete resolution conflation) |
 | [circle-in-circle-21](problems/circle-in-circle-21/) | 21 unit circles in a circle | packing | open | INVESTIGATING | 2026 method public and cheap (exact rational branch and bound, minutes for 15 to 20); nothing on 21 yet; next brief |
+
+## Bound-improvement campaigns (Leaps in Bounds, temporary priority from 2026-12-06)
+
+Not open problems to resolve: campaigns for new recorded bounds, set by the
+requester. Survey: [surveys/2026-12-06-leaps-new-bounds-portfolio.md](surveys/2026-12-06-leaps-new-bounds-portfolio.md);
+pre-verification: [surveys/2026-12-06-leaps-preverification.md](surveys/2026-12-06-leaps-preverification.md).
+
+| Id | Target | Constants | Our state | Notes |
+|---|---|---:|---|---|
+| [leaps-map-folding-blocks](problems/leaps-map-folding-blocks/) | Map folding upper bounds below (mn)! | 38 | BRIEFED | block decomposition; all 38 integers computed; M1 DRAFT |
+| [leaps-heilbronn-convex-position](problems/leaps-heilbronn-convex-position/) | Heilbronn square and triangle, n = 9 to 36 | 56 | BRIEFED | Trela's 32/h³ and 27/h³ with the triangulation count; all 56 values exact; M1 DRAFT |
+| [leaps-spherical-covering-19-30](problems/leaps-spherical-covering-19-30/) | Spherical covering lower bounds, N = 19 to 30 | 12 | BRIEFED | integer-degree method; secant exact and certificates generated for all 12; M1 DRAFT |
 
 ## Discovered, not yet investigated
 

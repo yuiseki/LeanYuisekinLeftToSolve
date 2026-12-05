@@ -7,7 +7,11 @@ Last updated: 2026-12-06.
 Temporary priority (2026-12-06, requester): more New bounds on Leaps in
 Bounds. Survey and recommended portfolio in
 [surveys/2026-12-06-leaps-new-bounds-portfolio.md](surveys/2026-12-06-leaps-new-bounds-portfolio.md);
-no missions written yet. The problem plans below are unchanged.
+pre-verification of the three routes in
+[surveys/2026-12-06-leaps-preverification.md](surveys/2026-12-06-leaps-preverification.md)
+(106 candidates verified: map folding 38, Heilbronn 56, spherical covering
+12). Three missions are DRAFT, awaiting the Audit Agent (see PROBLEMS.md).
+The problem plans below are unchanged.
 
 Initial survey (mission 1) is complete: inventory of existing Lean libraries
 ([docs/research-assets.md](docs/research-assets.md)), breadth survey of about
