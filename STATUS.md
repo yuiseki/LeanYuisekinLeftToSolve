@@ -28,7 +28,11 @@ splits into independent missions. Not chosen: problems claimed in 2026 (to be
 revisited only if an audit fails), problems with an active external project
 and no route to exactness (s(20)), asymptotic problems without a route.
 
-## Missions ready to hand out
+## Missions (all DRAFT, awaiting independent review)
+
+Revised on 2026-12-05 after the audit in
+[PR #1](https://github.com/yuiseki/LeanYuisekinLeftToSolve/pull/1). None is
+READY; see [AGENTS.md](AGENTS.md#mission-review-and-ready).
 
 | Mission | Problem | Depends on |
 |---|---|---|

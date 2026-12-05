@@ -1,0 +1,21 @@
+# Process check only: READY missions need a current, independent, approving
+# review record. Mathematical judgment is made by the reviewing agent, not here.
+name: Mission process
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check-ready:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Tests of the process check
+        run: python3 -m unittest discover -s scripts -p 'test_*.py'
+      - name: READY missions have independent, current reviews
+        run: python3 scripts/check_ready.py check .

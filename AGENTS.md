@@ -11,8 +11,32 @@
   existing library or a dedicated research repository), and reports back
   results with commit SHAs. They do not edit the ledger beyond the status
   lines the mission asks them to update.
+- Mission reviewer (independent agent). A capable agent other than the
+  mission's author, started without the author's conclusions, that judges
+  the mathematics of a mission and writes a review record (see below).
 - Reviewer (external). Reads this repository on GitHub. Everything needed to
   audit a decision must be in the repository.
+
+## Mission review and READY
+
+1. The main agent writes missions with `Status: DRAFT`. It does not approve
+   its own missions.
+2. Mathematical judgment (reductions, completeness of enumerations, kind and
+   exactness of certificates, use of unproved hypotheses, budget design) is
+   made by an independent mission reviewer, recorded at
+   `problems/<id>/reviews/<mission-stem>.md` from
+   [templates/mission-review.md](templates/mission-review.md).
+3. A mission may be marked `Status: READY` and handed out only when its
+   review has `Verdict: APPROVE`, names a reviewer other than the author, and
+   records the mission's current hash (`python3 scripts/check_ready.py hash
+   <mission.md>`). Any edit other than the Status line invalidates the
+   review.
+4. CI ([.github/workflows/mission-process.yml](.github/workflows/mission-process.yml))
+   enforces only this process. It makes no mathematical judgment and must
+   not be extended with pattern checks on mission wording.
+5. Compute is staged: every mission starts with a Stage 0 pilot of at most
+   10 CPU-hours that measures cost; larger runs need the requester's approval
+   based on the measurement.
 
 ## Working rules
 
@@ -44,6 +68,7 @@
 - On open-math-agents (lefttosolve.com): use it only to discover candidates.
   No leases, heartbeats, submissions, proof shortening or pull requests.
 - No web application, database, crawler or dashboard until a need is
-  documented. Markdown and Git only.
+  documented. Markdown and Git only, apart from the process check in
+  `scripts/check_ready.py` and its CI workflow.
 - No exaggeration: do not call a bound improvement or a formalization of a
   known result a resolution of an open problem.
