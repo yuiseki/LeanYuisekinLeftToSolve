@@ -2,7 +2,7 @@
 
 Problem: [leaps-map-folding-blocks](../README.md)
 Written: 2026-12-06 by the main agent
-Status: DRAFT
+Status: READY. Approved in [../reviews/M1-block-decomposition.md](../reviews/M1-block-decomposition.md)
 
 ## Goal
 

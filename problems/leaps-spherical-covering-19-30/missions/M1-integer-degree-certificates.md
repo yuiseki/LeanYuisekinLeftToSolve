@@ -2,7 +2,7 @@
 
 Problem: [leaps-spherical-covering-19-30](../README.md)
 Written: 2026-12-06 by the main agent
-Status: DRAFT
+Status: READY. Approved in [../reviews/M1-integer-degree-certificates.md](../reviews/M1-integer-degree-certificates.md)
 
 ## Goal
 
