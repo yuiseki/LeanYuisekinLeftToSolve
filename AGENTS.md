@@ -26,17 +26,19 @@
    made by an independent mission reviewer, recorded at
    `problems/<id>/reviews/<mission-stem>.md` from
    [templates/mission-review.md](templates/mission-review.md).
-3. A mission may be marked `Status: READY` and handed out only when its
-   review has `Verdict: APPROVE`, names a reviewer other than the author, and
-   records the mission's current hash (`python3 scripts/check_ready.py hash
-   <mission.md>`). Any edit other than the Status line invalidates the
-   review.
+3. A mission may be marked `Status: READY` (or `Status: ACTIVE`) and handed
+   out only when its review has `Verdict: APPROVE`, names a reviewer other
+   than the author, and records the mission's current hash
+   (`python3 scripts/check_ready.py hash <mission.md>`). Any edit to the
+   mission other than its header `Status:` line—or any edit to dependent
+   problem documents (`README.md`, linked `approaches.md`, etc.)—invalidates
+   the review.
 4. CI ([.github/workflows/mission-process.yml](.github/workflows/mission-process.yml))
-   enforces only this process (header integrity, single `Status:` line hash
-   binding, substantive review sections without open required changes, no
-   orphan reviews, and `PROBLEMS.md` `READY` consistency). It makes no
-   mathematical judgment and must not be extended with pattern checks on
-   mission wording.
+   enforces only this process (header integrity, `READY`/`ACTIVE` gating,
+   mission + dependent-document hash binding, substantive review sections
+   without open required changes, no orphan reviews, and `PROBLEMS.md`
+   `READY`/`ACTIVE` consistency). It makes no mathematical judgment and must
+   not be extended with pattern checks on mission wording.
    What CI cannot guarantee mechanically: reviewer identity authenticity
    (`Reviewer != Author` is a string check), mathematical soundness of prose
    or proofs, accuracy of external citations, or compute-budget realism.

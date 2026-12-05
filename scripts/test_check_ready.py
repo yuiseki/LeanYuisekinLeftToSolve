@@ -67,7 +67,7 @@ class CheckReadyTest(unittest.TestCase):
             self.review.write_text(review_text)
 
     def current_hash(self):
-        return check_ready.mission_hash(self.mission.read_text())
+        return check_ready.mission_hash_for_path(self.mission)
 
     def test_draft_without_review_passes(self):
         self.write("DRAFT")
@@ -204,7 +204,7 @@ class CheckReadyTest(unittest.TestCase):
             "| [p](problems/p/) | Example | math | open | READY | one mission |\n"
         )
         errs = check_ready.check_repo(self.root)
-        self.assertTrue(any("PROBLEMS.md" in e and "no valid READY mission" in e for e in errs))
+        self.assertTrue(any("PROBLEMS.md" in e and "no valid READY/ACTIVE mission" in e for e in errs))
 
     def test_ledger_ready_with_valid_ready_mission_passes(self):
         self.write("DRAFT")
@@ -217,6 +217,63 @@ class CheckReadyTest(unittest.TestCase):
             "| [p](problems/p/) | Example | math | open | READY | one mission |\n"
         )
         self.assertEqual(check_ready.check_repo(self.root), [])
+
+    def test_dependent_readme_edit_invalidates_approval(self):
+        readme = self.root / "problems/p/README.md"
+        readme.write_text("# Problem p\n\nConjecture: X <= 3.\n")
+        self.write("DRAFT")
+        h = self.current_hash()
+        self.write("READY", review(h))
+        self.assertEqual(check_ready.check_repo(self.root), [])
+        readme.write_text("# Problem p\n\nConjecture: X <= 4.\n")
+        errs = check_ready.check_repo(self.root)
+        self.assertTrue(any("hash" in e for e in errs))
+
+    def test_linked_approaches_edit_invalidates_approval_but_status_md_does_not(self):
+        approaches = self.root / "problems/p/approaches.md"
+        status_md = self.root / "problems/p/status.md"
+        approaches.write_text("# Approaches\n\nUse bound A.\n")
+        status_md.write_text("# Status\n\nInitial.\n")
+        mission_with_links = (
+            MISSION.format(status="READY")
+            + "\nSee [../approaches.md](../approaches.md) and [../status.md](../status.md).\n"
+        )
+        self.mission.write_text(mission_with_links)
+        h = self.current_hash()
+        self.review.write_text(review(h))
+        self.assertEqual(check_ready.check_repo(self.root), [])
+
+        # Progress log updates in status.md must NOT invalidate approval.
+        status_md.write_text("# Status\n\nInitial.\n2026-12-06: Pilot started.\n")
+        self.assertEqual(check_ready.check_repo(self.root), [])
+
+        # Editing linked mathematical document approaches.md MUST invalidate approval.
+        approaches.write_text("# Approaches\n\nUse weakened bound B.\n")
+        errs = check_ready.check_repo(self.root)
+        self.assertTrue(any("hash" in e for e in errs))
+
+    def test_direct_active_without_review_fails(self):
+        self.write("ACTIVE")
+        errs = check_ready.check_repo(self.root)
+        self.assertTrue(any("ACTIVE without a review" in e for e in errs))
+
+    def test_approved_ready_to_active_transition_passes(self):
+        self.write("DRAFT")
+        h = self.current_hash()
+        self.write("ACTIVE", review(h))
+        self.assertEqual(self.current_hash(), h)
+        self.assertEqual(check_ready.check_repo(self.root), [])
+
+    def test_ledger_active_without_gated_mission_fails(self):
+        self.write("DRAFT")
+        (self.root / "PROBLEMS.md").write_text(
+            "# Problem ledger\n\n"
+            "| Id | Problem | Area | Math status | Our state | Notes |\n"
+            "|---|---|---|---|---|---|\n"
+            "| [p](problems/p/) | Example | math | open | ACTIVE | one mission |\n"
+        )
+        errs = check_ready.check_repo(self.root)
+        self.assertTrue(any("PROBLEMS.md" in e and "Our state = ACTIVE" in e for e in errs))
 
     def test_missing_status_fails(self):
         self.mission.write_text("# Mission\n\nWritten: 2026-12-05 by the main agent\n")

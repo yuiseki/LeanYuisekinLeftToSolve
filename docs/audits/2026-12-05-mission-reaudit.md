@@ -50,7 +50,7 @@ Remaining subtle issues identified on re-audit (none of the 7 missions is yet
 | `erdos-106-f10-M1` | **Sound (ready for formal review)** | In Task 1, explicitly keep axis-parallel known values (`f_axis(n)`) distinct from general `f(n)` when validating against BKU24. |
 | `erdos-106-f10-M2` | **Sound (ready for formal review)** | Task 4 properly asks to prove or find a counterexample to H2; ensure counterexample checks test tilted perturbations around non-grid sum-3 families (`2×(1/2) + 8×(1/4)`), not only the `3 × 3` grid. |
 | `tammes-17-M1` | **Sound (ready for formal review)** | Well-scoped audit with `N = 13, 14` controls and paper-only fallback. |
-| `tammes-17-M2` | **Minor clarification needed** | Task 3 states *"all edges of length `d`, all non-edges longer than `d`, and `d >= t_D`"*. Using strict inequality `> d` on non-edges requires explicitly noting that boundary configurations where a non-edge reaches distance `d` belong to a denser contact graph in the enumerated class (so pruning strict `> d` cannot drop a realizable optimum only if the enumeration covers every supergraph with extra contacts). |
+| `tammes-17-M2` | **Revision needed (conflation remains)** | (1) **Candidate disproof vs. complete resolution remains conflated:** Goal (lines 14–17) states *"The problem is resolved if that maximum is `t_D` for every survivor ... or if a survivor allows more than `t_D` (then Danzer's configuration is not optimal)"*, and Mathematical success condition (lines 59–60) accepts *"an explicit 17-point configuration with minimum distance above `t_D`, certified exactly"*. Finding a configuration with `d > t_D` disproves the optimality of Danzer's candidate (improving the lower bound to `T(17) > t_D`), but does **not** resolve the Tammes problem for `N = 17` (which requires determining the exact global maximum `T(17)` across all surviving graphs and characterizing optimal configurations). (2) Task 3 uses strict inequality `> d` on non-edges, which requires explicitly tying boundary contacts (`= d`) to denser supergraphs in the enumerated class. |
 | `rectilinear-crossing-k28-M1` | **Minor clarification needed** | Goal combines `no 7233 allowable sequence` with `cr̃(K_28) >= 7233`, while Task 2 filters `(<= k)`-edge vectors by "known bounds" at `cr = 7233`. Explicitly require verifying that every inequality used in Task 1–2 holds for **all allowable sequences (pseudolinear drawings)**, not only realizable point sets; otherwise an UNSAT proof would not rule out pseudolinear 7233 drawings. |
 | `rectilinear-crossing-k28-M2` | **Sound (ready for formal review)** | Clear exactness criteria and pilot staging; failed search explicitly distinguished from proof. |
 | `rectilinear-crossing-k28-M3` | **Minor clarification needed** | Task 1 asks to encode known valid inequalities as an ILP and "reproduce the optimum 7233". Clarify what to do if the linear inequalities alone give an ILP minimum `< 7233` (e.g. if arXiv:1102.5065's `7233` bound relies on non-linear/structural parity steps beyond the linear system). |
@@ -65,34 +65,34 @@ review substantiveness, ledger consistency, and bypass vectors identified six
 concrete gaps—all addressed in this PR by hardening `scripts/check_ready.py`
 in place (no duplicate harness):
 
-1. **Hash bypass via body `Status:` lines:** `mission_hash()` stripped *every*
-   line starting with `Status:` anywhere in the file, so appending or editing
-   body lines beginning with `Status:` left the hash unchanged.
-   - *Fix:* Strip only the single header `Status:` line (before the first `## `).
-2. **Duplicate header shadowing:** `re.search` inspected only the first `Status:`
+1. **Hash bypass via body `Status:` lines and unhashed dependent documents:** `mission_hash()` stripped *every* line starting with `Status:` anywhere in the file, and hashed only the mission file itself—so editing mathematical statements or definitions in `problems/<id>/README.md` or linked `approaches.md` left approvals valid.
+   - *Fix:* Strip only the single header `Status:` line (before the first `## `) and include `problems/<id>/README.md` plus linked problem-local documents (excluding `status.md` and `reviews/`) in `mission_hash_for_path()`.
+2. **Direct `ACTIVE` transition bypass:** Only `Status: READY` was gated; changing a `DRAFT` mission directly to `Status: ACTIVE` (or marking `PROBLEMS.md` `Our state = ACTIVE`) bypassed the review check completely.
+   - *Fix:* Gate both `READY` and `ACTIVE` in `check_mission()` and `check_ledger_consistency()`.
+3. **Duplicate header shadowing:** `re.search` inspected only the first `Status:`
    or `Verdict:` line, allowing a second contradicting line to slip past CI.
    - *Fix:* Parse metadata strictly from the header (before `## `) and reject
      duplicate `Status:`, `Verdict:`, `Reviewer:`, `Date:`, `Mission:`, or
      `Mission hash:` headers.
-3. **Unknown `Status:` tokens:** Non-standard or misspelled tokens (e.g. `REDY`)
+4. **Unknown `Status:` tokens:** Non-standard or misspelled tokens (e.g. `REDY`)
    were silently skipped as non-`READY`.
    - *Fix:* Validate the leading status token against the explicit allowlist.
-4. **Vacuous / placeholder reviews and open required changes:** Any review with
+5. **Vacuous / placeholder reviews and open required changes:** Any review with
    `Verdict: APPROVE`, a distinct `Reviewer`, and a matching hash passed even if
    `## Scope of the review` and `## Findings` were empty, left as `<...>`
    template placeholders, or `## Required changes` still listed unresolved items.
    - *Fix:* Require valid `YYYY-MM-DD` `Date`, non-placeholder `Reviewer`,
      non-empty/non-placeholder `## Scope of the review` and `## Findings`, and
      no open list items under `## Required changes` when `Verdict: APPROVE`.
-5. **Ledger inconsistency (`PROBLEMS.md` vs. mission `Status:`):** On `main` at
+6. **Ledger inconsistency (`PROBLEMS.md` vs. mission `Status:`):** On `main` at
    `985e0c8`, `STATUS.md` and all 7 missions were `DRAFT`, yet `PROBLEMS.md`
    still marked `rectilinear-crossing-k28`, `erdos-106-f10`, and `tammes-17` as
    `Our state = READY` (and `problems/*/status.md` still ended with `state READY`).
    - *Fix:* Add ledger consistency checking in `scripts/check_ready.py` so any
-     problem marked `READY` in `PROBLEMS.md` must have at least one valid
-     `READY` mission; update `PROBLEMS.md`, `docs/methodology.md`, and the three
-     `problems/*/status.md` files accordingly.
-6. **Orphan reviews and committed bytecode:** Orphan files in `problems/*/reviews/`
+     problem marked `READY` or `ACTIVE` in `PROBLEMS.md` must have at least one
+     valid `READY`/`ACTIVE` mission; update `PROBLEMS.md`, `docs/methodology.md`,
+     and the three `problems/*/status.md` files accordingly.
+7. **Orphan reviews and committed bytecode:** Orphan files in `problems/*/reviews/`
    were ignored, and `scripts/__pycache__/*.pyc` was committed in `985e0c8`.
-   - *Fix:* Detect orphan reviews and validate non-`READY` review headers;
+   - *Fix:* Detect orphan reviews and validate non-gated review headers;
      remove `scripts/__pycache__/*.pyc` and add `.gitignore`.

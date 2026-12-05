@@ -8,26 +8,28 @@ Rules enforced:
 1. Every mission at `problems/<id>/missions/*.md` must have exactly one
    header `Status:` line (before the first `## ` heading) starting with a
    known status token.
-2. A mission whose `Status:` starts with `READY` must have a review record at
-   `problems/<id>/reviews/<mission-filename>` that:
+2. A mission whose `Status:` starts with `READY` or `ACTIVE` must have a
+   review record at `problems/<id>/reviews/<mission-filename>` that:
    - has exactly one header `Verdict: APPROVE`,
    - has exactly one header `Reviewer:` distinct from the mission's `Written:`
      author (and not an unfilled template placeholder),
    - has exactly one header `Date:` in `YYYY-MM-DD` format,
    - has `Mission: missions/<mission-filename>` (when present),
    - records `Mission hash:` equal to the mission's current canonical hash
-     (SHA-256 with only the single header `Status:` line removed; edits to
-     body lines—even lines starting with `Status:`—invalidate the hash),
+     (SHA-256 of the mission with only its single header `Status:` line
+     removed, plus the problem brief `../README.md` and any linked problem
+     documents such as `../approaches.md`—excluding `status.md`—so edits to
+     underlying mathematical statements also invalidate approvals),
    - includes non-empty, non-placeholder `## Scope of the review` and
      `## Findings` sections, and has no unresolved bullet/numbered items in
      `## Required changes`.
 3. Every review file at `problems/<id>/reviews/*.md` must correspond to an
    existing mission (no orphan reviews) and satisfy basic header hygiene
    (`Reviewer` distinct from author, valid `Verdict`, valid `Date`), while
-   allowing `REVISE`/`REJECT` or stale hashes on non-`READY` missions.
+   allowing `REVISE`/`REJECT` or stale hashes on non-gated missions.
 4. Ledger consistency: if `PROBLEMS.md` lists a problem's `Our state` as
-   `READY`, that problem must have at least one `Status: READY` mission
-   passing the review gate.
+   `READY` or `ACTIVE`, that problem must have at least one valid `READY` or
+   `ACTIVE` mission passing the review gate.
 
 Limitations (cannot be guaranteed mechanically):
 - `Reviewer != Author` is a string comparison, not cryptographic identity.
@@ -45,13 +47,13 @@ import re
 import sys
 from pathlib import Path
 
-STATUS_LINE_RE = re.compile(r"^Status:\s*(.+?)\s*$")
 STATUS_TOKEN_RE = re.compile(r"^([A-Za-z_]+)")
 AUTHOR_RE = re.compile(r"^Written:.*\bby\s+(.+?)\s*$")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 PLACEHOLDER_RE = re.compile(r"<[^>\n]{2,}>")
 LIST_ITEM_RE = re.compile(r"^\s*(?:[-*]|\d+\.)\s+\S")
+MD_LINK_RE = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
 LEDGER_ROW_RE = re.compile(r"^\|\s*\[([^\]]+)\]\(problems/([^/\)]+)/?\)\s*\|")
 
 VALID_MISSION_STATUSES = {
@@ -65,6 +67,7 @@ VALID_MISSION_STATUSES = {
     "REJECTED",
     "SUPERSEDED",
 }
+GATED_MISSION_STATUSES = {"READY", "ACTIVE"}
 VALID_VERDICTS = {"APPROVE", "REVISE", "REJECT"}
 
 
@@ -114,12 +117,8 @@ def extract_author(header_lines: list[str]) -> str | None:
     return None
 
 
-def mission_hash(text: str) -> str:
-    """SHA-256 of mission text with only the first header `Status:` line removed.
-
-    Editing any other line—including adding a second `Status:` line or a body
-    line beginning with `Status:`—changes the digest and invalidates approvals.
-    """
+def _strip_single_header_status(text: str) -> str:
+    """Remove only the first header `Status:` line (before the first `## `)."""
     lines = text.splitlines()
     kept: list[str] = []
     removed = False
@@ -131,7 +130,66 @@ def mission_hash(text: str) -> str:
             removed = True
             continue
         kept.append(line)
-    return hashlib.sha256("\n".join(kept).encode("utf-8")).hexdigest()
+    return "\n".join(kept)
+
+
+def mission_dependencies(path: Path) -> list[Path]:
+    """Return sorted problem-local documents that a mission depends on.
+
+    Includes `problems/<id>/README.md` (if present) and any Markdown links
+    pointing to files within `problems/<id>/`, excluding `status.md`,
+    `reviews/*`, and the mission file itself.
+    """
+    mission_resolved = path.resolve()
+    problem_dir = mission_resolved.parent.parent
+    deps: set[Path] = set()
+
+    readme = problem_dir / "README.md"
+    if readme.is_file() and readme.resolve() != mission_resolved:
+        deps.add(readme.resolve())
+
+    text = path.read_text(encoding="utf-8")
+    for target in MD_LINK_RE.findall(text):
+        if "://" in target or target.startswith("#"):
+            continue
+        rel_target = target.split("#", 1)[0].strip()
+        if not rel_target:
+            continue
+        candidate = (mission_resolved.parent / rel_target).resolve()
+        if not candidate.is_file() or candidate == mission_resolved:
+            continue
+        try:
+            rel_to_problem = candidate.relative_to(problem_dir)
+        except ValueError:
+            continue
+        if rel_to_problem.name.lower() == "status.md":
+            continue
+        if rel_to_problem.parts and rel_to_problem.parts[0] == "reviews":
+            continue
+        deps.add(candidate)
+
+    return sorted(deps, key=lambda p: p.relative_to(problem_dir).as_posix())
+
+
+def mission_hash(text: str) -> str:
+    """SHA-256 of standalone mission text with only its header `Status:` removed."""
+    return hashlib.sha256(_strip_single_header_status(text).encode("utf-8")).hexdigest()
+
+
+def mission_hash_for_path(path: Path) -> str:
+    """SHA-256 of a mission plus its dependent problem documents (e.g. README/approaches).
+
+    Changing `Status:` (e.g. DRAFT -> READY -> ACTIVE) keeps the hash; editing
+    any other mission line or any dependent mathematical document invalidates it.
+    """
+    text = path.read_text(encoding="utf-8")
+    chunks = [_strip_single_header_status(text)]
+    problem_dir = path.resolve().parent.parent
+    for dep in mission_dependencies(path):
+        rel = dep.relative_to(problem_dir).as_posix()
+        dep_text = "\n".join(dep.read_text(encoding="utf-8").splitlines())
+        chunks.append(f"\n--- DEP: {rel} ---\n{dep_text}")
+    return hashlib.sha256("".join(chunks).encode("utf-8")).hexdigest()
 
 
 def _is_placeholder(value: str) -> bool:
@@ -234,7 +292,10 @@ def check_review_header(
         if not SHA256_RE.match(rhash):
             errors.append(f"{review}: Mission hash is not a 64-hex SHA-256 digest")
         elif require_approve and expected_hash is not None and rhash != expected_hash:
-            errors.append(f"{review}: Mission hash does not match the current mission")
+            errors.append(
+                f"{review}: Mission hash does not match the current mission "
+                f"(or its dependent problem documents)"
+            )
 
     if require_approve:
         sections = parse_sections(rtext)
@@ -258,7 +319,7 @@ def check_review_header(
 
 
 def check_mission(path: Path) -> tuple[bool, list[str]]:
-    """Check one mission file. Returns (is_valid_ready, errors)."""
+    """Check one mission file. Returns (is_valid_gated, errors)."""
     text = path.read_text(encoding="utf-8")
     header, _ = split_header_and_body(text)
     statuses = header_fields(header, "Status")
@@ -280,15 +341,17 @@ def check_mission(path: Path) -> tuple[bool, list[str]]:
     author = extract_author(header)
     review = path.parent.parent / "reviews" / path.name
 
-    if status_token == "READY":
+    if status_token in GATED_MISSION_STATUSES:
         if not review.exists():
-            return False, [f"{path}: READY without a review record at {review}"]
+            return False, [
+                f"{path}: {status_token} without a review record at {review}"
+            ]
         errors = check_review_header(
             review=review,
             mission=path,
             author=author,
             require_approve=True,
-            expected_hash=mission_hash(text),
+            expected_hash=mission_hash_for_path(path),
         )
         return (len(errors) == 0), errors
 
@@ -305,8 +368,8 @@ def check_mission(path: Path) -> tuple[bool, list[str]]:
     return False, []
 
 
-def check_ledger_consistency(root: Path, ready_counts: dict[str, int]) -> list[str]:
-    """Verify PROBLEMS.md does not mark a problem READY without a READY mission."""
+def check_ledger_consistency(root: Path, gated_counts: dict[str, int]) -> list[str]:
+    """Verify PROBLEMS.md does not mark a problem READY/ACTIVE without a gated mission."""
     ledger = root / "PROBLEMS.md"
     if not ledger.exists():
         return []
@@ -320,24 +383,24 @@ def check_ledger_consistency(root: Path, ready_counts: dict[str, int]) -> list[s
         if len(cells) < 5:
             continue
         our_state = cells[4].upper()
-        if our_state == "READY" and ready_counts.get(problem_id, 0) == 0:
+        if our_state in GATED_MISSION_STATUSES and gated_counts.get(problem_id, 0) == 0:
             errors.append(
-                f"{ledger}:{lineno}: problem {problem_id!r} has Our state = READY "
-                f"in PROBLEMS.md, but has no valid READY mission"
+                f"{ledger}:{lineno}: problem {problem_id!r} has Our state = {our_state} "
+                f"in PROBLEMS.md, but has no valid READY/ACTIVE mission"
             )
     return errors
 
 
 def check_repo(root: Path) -> list[str]:
     errors: list[str] = []
-    ready_counts: dict[str, int] = {}
+    gated_counts: dict[str, int] = {}
 
     for path in sorted(root.glob("problems/*/missions/*.md")):
         problem_id = path.parent.parent.name
-        is_ready, merrs = check_mission(path)
+        is_gated, merrs = check_mission(path)
         errors.extend(merrs)
-        if is_ready:
-            ready_counts[problem_id] = ready_counts.get(problem_id, 0) + 1
+        if is_gated:
+            gated_counts[problem_id] = gated_counts.get(problem_id, 0) + 1
 
     for review in sorted(root.glob("problems/*/reviews/*.md")):
         mission = review.parent.parent / "missions" / review.name
@@ -346,13 +409,13 @@ def check_repo(root: Path) -> list[str]:
                 f"{review}: orphan review record (no matching mission at {mission})"
             )
 
-    errors.extend(check_ledger_consistency(root, ready_counts))
+    errors.extend(check_ledger_consistency(root, gated_counts))
     return errors
 
 
 def main(argv: list[str]) -> int:
     if len(argv) >= 2 and argv[0] == "hash":
-        print(mission_hash(Path(argv[1]).read_text(encoding="utf-8")))
+        print(mission_hash_for_path(Path(argv[1])))
         return 0
     if argv and argv[0] == "check":
         root = Path(argv[1]) if len(argv) > 1 else Path(".")
