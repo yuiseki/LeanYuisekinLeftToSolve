@@ -3,7 +3,7 @@
 Problem: [rectilinear-crossing-k28](../README.md)
 Written: 2026-12-05 by the main agent
 Revised: 2026-12-05 after the Audit Agent's review in [PR #3](https://github.com/yuiseki/LeanYuisekinLeftToSolve/pull/3)
-Status: DRAFT
+Status: READY. Approved in [../reviews/M0-foundations.md](../reviews/M0-foundations.md)
 
 ## Goal
 

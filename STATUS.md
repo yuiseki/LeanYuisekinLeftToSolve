@@ -40,7 +40,7 @@ handed out yet.
 
 | Mission | Problem | State | Review |
 |---|---|---|---|
-| [M0 foundations](problems/rectilinear-crossing-k28/missions/M0-foundations.md) | rectilinear-crossing-k28 | DRAFT | [REVISE](problems/rectilinear-crossing-k28/reviews/M0-foundations.md) |
+| [M0 foundations](problems/rectilinear-crossing-k28/missions/M0-foundations.md) | rectilinear-crossing-k28 | READY | [APPROVE](problems/rectilinear-crossing-k28/reviews/M0-foundations.md) |
 | [M1 pseudolinear 7233](problems/rectilinear-crossing-k28/missions/M1-pseudolinear-7233.md) | rectilinear-crossing-k28 | READY | [APPROVE](problems/rectilinear-crossing-k28/reviews/M1-pseudolinear-7233.md) |
 | [M2 point-set search](problems/rectilinear-crossing-k28/missions/M2-point-set-search.md) | rectilinear-crossing-k28 | READY | [APPROVE](problems/rectilinear-crossing-k28/reviews/M2-point-set-search.md) |
 | [M3 k-edge lower bound](problems/rectilinear-crossing-k28/missions/M3-kedge-lower-bound.md) | rectilinear-crossing-k28 | READY | [APPROVE](problems/rectilinear-crossing-k28/reviews/M3-kedge-lower-bound.md) |
