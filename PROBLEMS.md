@@ -12,9 +12,9 @@ Last updated: 2026-12-05.
 
 | Id | Problem | Area | Math status | Our state | Notes |
 |---|---|---|---|---|---|
-| [rectilinear-crossing-k28](problems/rectilinear-crossing-k28/) | Is cr̄(K28) 7233 or 7234? | geometric graphs, crossings | open | READY | gap 1; three missions |
-| [erdos-106-f10](problems/erdos-106-f10/) | Is f(10) = 3 (squares in a square, side sum)? | packing | open | READY | last case of Erdős 106's question after f(17) > 4; two missions |
-| [tammes-17](problems/tammes-17/) | Tammes problem, 17 points | spherical codes | open | READY | 15, 16 claimed 2026; two missions |
+| [rectilinear-crossing-k28](problems/rectilinear-crossing-k28/) | Is cr̄(K28) 7233 or 7234? | geometric graphs, crossings | open | INVESTIGATING | gap 1; three DRAFT missions awaiting independent review |
+| [erdos-106-f10](problems/erdos-106-f10/) | Is f(10) = 3 (squares in a square, side sum)? | packing | open | INVESTIGATING | last case of Erdős 106's question after f(17) > 4; two DRAFT missions awaiting independent review |
+| [tammes-17](problems/tammes-17/) | Tammes problem, 17 points | spherical codes | open | INVESTIGATING | 15, 16 claimed 2026; two DRAFT missions awaiting independent review |
 | [circle-in-circle-21](problems/circle-in-circle-21/) | 21 unit circles in a circle | packing | open | INVESTIGATING | cost estimate of 2026 methods pending |
 | [unit-distance-22](problems/unit-distance-22/) | u(22): 60 or 61 | distance geometry | claimed (u = 60, unrefereed) | INVESTIGATING | audit of the claims first |
 

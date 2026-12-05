@@ -18,14 +18,35 @@ Something.
 """
 
 
-def review(mhash, reviewer="independent reviewer", verdict="APPROVE"):
-    return (
-        "# Review of p-M1\n\n"
-        "Mission: missions/M1.md\n"
-        f"Mission hash: {mhash}\n"
-        f"Reviewer: {reviewer}\n"
-        f"Verdict: {verdict}\n"
-    )
+def review(
+    mhash,
+    reviewer="independent reviewer (model X, session Y)",
+    verdict="APPROVE",
+    date="2026-12-05",
+    mission_ref="missions/M1.md",
+    scope="Read the mission, brief, and cited arXiv paper v2.",
+    findings="1. Openness: sound, verified against primary source.\n2. Reduction: sound.",
+    required_changes="",
+):
+    parts = [
+        "# Review of p-M1\n",
+        f"Mission: {mission_ref}",
+        f"Mission hash: {mhash}",
+        f"Reviewer: {reviewer}",
+        f"Date: {date}",
+        f"Verdict: {verdict}",
+        "",
+        "## Scope of the review",
+        "",
+        scope,
+        "",
+        "## Findings",
+        "",
+        findings,
+    ]
+    if required_changes:
+        parts.extend(["", "## Required changes (if REVISE or REJECT)", "", required_changes])
+    return "\n".join(parts) + "\n"
 
 
 class CheckReadyTest(unittest.TestCase):
@@ -76,11 +97,126 @@ class CheckReadyTest(unittest.TestCase):
         errs = check_ready.check_repo(self.root)
         self.assertTrue(any("hash" in e for e in errs))
 
-    def test_non_approve_verdict_fails(self):
+    def test_body_status_line_edit_invalidates_hash(self):
+        """Adding a `Status:` line in the body must NOT be ignored by mission_hash."""
+        self.write("READY")
+        h = self.current_hash()
+        self.review.write_text(review(h))
+        self.mission.write_text(
+            self.mission.read_text() + "\nStatus: smuggled body change\n"
+        )
+        self.assertNotEqual(self.current_hash(), h)
+        errs = check_ready.check_repo(self.root)
+        self.assertTrue(any("hash" in e for e in errs))
+
+    def test_duplicate_status_header_bypass_fails(self):
+        self.mission.write_text(
+            "# Mission p-M1\n\n"
+            "Written: 2026-12-05 by the main agent\n"
+            "Status: DRAFT\n"
+            "Status: READY\n\n"
+            "## Goal\n\nSomething.\n"
+        )
+        errs = check_ready.check_repo(self.root)
+        self.assertTrue(any("duplicate Status" in e for e in errs))
+
+    def test_duplicate_verdict_header_bypass_fails(self):
+        self.write("READY")
+        rtext = review(self.current_hash())
+        rtext = rtext.replace("Verdict: APPROVE", "Verdict: APPROVE\nVerdict: REJECT", 1)
+        self.review.write_text(rtext)
+        errs = check_ready.check_repo(self.root)
+        self.assertTrue(any("duplicate Verdict" in e for e in errs))
+
+    def test_unknown_status_token_fails(self):
+        self.write("REDY")
+        errs = check_ready.check_repo(self.root)
+        self.assertTrue(any("unknown Status" in e for e in errs))
+
+    def test_non_approve_verdict_fails_for_ready(self):
         self.write("READY")
         self.review.write_text(review(self.current_hash(), verdict="REVISE"))
         errs = check_ready.check_repo(self.root)
         self.assertTrue(any("Verdict" in e for e in errs))
+
+    def test_draft_with_revise_review_and_open_changes_passes(self):
+        self.write("DRAFT")
+        self.review.write_text(
+            review(
+                self.current_hash(),
+                verdict="REVISE",
+                required_changes="1. Fix the reduction direction.",
+            )
+        )
+        self.assertEqual(check_ready.check_repo(self.root), [])
+
+    def test_approve_with_open_required_changes_fails(self):
+        self.write("READY")
+        self.review.write_text(
+            review(
+                self.current_hash(),
+                verdict="APPROVE",
+                required_changes="1. Unresolved defect in Task 2.",
+            )
+        )
+        errs = check_ready.check_repo(self.root)
+        self.assertTrue(any("still lists open items" in e for e in errs))
+
+    def test_placeholder_review_sections_fail(self):
+        self.write("READY")
+        self.review.write_text(
+            review(
+                self.current_hash(),
+                scope="<What was read: the mission, the brief>",
+                findings="pass",
+            )
+        )
+        errs = check_ready.check_repo(self.root)
+        self.assertTrue(any("Scope of the review" in e for e in errs))
+        self.assertTrue(any("Findings" in e for e in errs))
+
+    def test_placeholder_reviewer_and_date_fail(self):
+        self.write("READY")
+        self.review.write_text(
+            review(
+                self.current_hash(),
+                reviewer="<agent or person>",
+                date="<YYYY-MM-DD>",
+            )
+        )
+        errs = check_ready.check_repo(self.root)
+        self.assertTrue(any("placeholder" in e for e in errs))
+        self.assertTrue(any("YYYY-MM-DD" in e for e in errs))
+
+    def test_orphan_review_fails(self):
+        self.write("DRAFT")
+        orphan = self.root / "problems/p/reviews/M99.md"
+        orphan.write_text(review("0" * 64, mission_ref="missions/M99.md"))
+        errs = check_ready.check_repo(self.root)
+        self.assertTrue(any("orphan review" in e for e in errs))
+
+    def test_ledger_ready_without_ready_mission_fails(self):
+        self.write("DRAFT")
+        (self.root / "PROBLEMS.md").write_text(
+            "# Problem ledger\n\n"
+            "| Id | Problem | Area | Math status | Our state | Notes |\n"
+            "|---|---|---|---|---|---|\n"
+            "| [p](problems/p/) | Example | math | open | READY | one mission |\n"
+        )
+        errs = check_ready.check_repo(self.root)
+        self.assertTrue(any("PROBLEMS.md" in e and "no valid READY mission" in e for e in errs))
+
+    def test_ledger_ready_with_valid_ready_mission_passes(self):
+        self.write("DRAFT")
+        h = self.current_hash()
+        self.write("READY", review(h))
+        (self.root / "PROBLEMS.md").write_text(
+            "# Problem ledger\n\n"
+            "| Id | Problem | Area | Math status | Our state | Notes |\n"
+            "|---|---|---|---|---|---|\n"
+            "| [p](problems/p/) | Example | math | open | READY | one mission |\n"
+        )
+        self.assertEqual(check_ready.check_repo(self.root), [])
 
     def test_missing_status_fails(self):
         self.mission.write_text("# Mission\n\nWritten: 2026-12-05 by the main agent\n")

@@ -32,8 +32,16 @@
    <mission.md>`). Any edit other than the Status line invalidates the
    review.
 4. CI ([.github/workflows/mission-process.yml](.github/workflows/mission-process.yml))
-   enforces only this process. It makes no mathematical judgment and must
-   not be extended with pattern checks on mission wording.
+   enforces only this process (header integrity, single `Status:` line hash
+   binding, substantive review sections without open required changes, no
+   orphan reviews, and `PROBLEMS.md` `READY` consistency). It makes no
+   mathematical judgment and must not be extended with pattern checks on
+   mission wording.
+   What CI cannot guarantee mechanically: reviewer identity authenticity
+   (`Reviewer != Author` is a string check), mathematical soundness of prose
+   or proofs, accuracy of external citations, or compute-budget realism.
+   Those rely on running a genuinely independent reviewer and auditing Git
+   history.
 5. Compute is staged: every mission starts with a Stage 0 pilot of at most
    10 CPU-hours that measures cost; larger runs need the requester's approval
    based on the measurement.
