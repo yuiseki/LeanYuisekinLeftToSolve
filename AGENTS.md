@@ -31,10 +31,10 @@ Responsibilities:
   research briefs and missions. It does not prove, search numerically at
   length, or implement Lean code, and it does not change the existing Lean
   libraries. It does not approve its own missions.
-- Audit Agent: independently audits and approves the ledger and the
-  research missions, and material changes to approved missions. Its review
-  records are the only basis for marking a mission READY. Implementation
-  results that pass machine verification need no audit by it (see
+- Audit Agent: independently audits and approves the mission candidates
+  newly added to the ledger, and nothing else (requester's rule of
+  2026-12-06). Its review records are the only basis for marking a mission
+  READY. Implementation results are accepted by machine verification (see
   "Independent audit and machine verification").
 - Proof Agent: carries out mathematical research, proof search and Lean
   formalization on approved (READY) missions, in the repository each
@@ -157,7 +157,9 @@ Two different checks apply to different objects.
 
 An independent audit by the Audit Agent, recorded under
 `problems/<id>/reviews/` and gating `Status: READY` as described above, is
-required for these parts of every mission:
+required for every mission candidate newly added to the ledger. It is the
+only audit the Audit Agent performs (requester's rule of 2026-12-06), and it
+covers these parts of the candidate:
 
 1. the problem setting: what is open, the sources, and what counts as a
    result;
@@ -184,8 +186,8 @@ recorded:
    checker (`scripts/check_lean.lean`, which builds the statement from the
    trusted file), Comparator against an approved Challenge file, or
    `Iff.rfl` against a verbatim copy of the approved statement. Where no
-   such check exists, the statement correspondence itself is part of A and
-   needs the Audit Agent.
+   such check exists, the result is not accepted under B, and the Main
+   Agent reports it to the requester.
 2. Kernel check. The proofs are checked by the Lean kernel: a clean
    `lake build`, and kernel replay where the target uses it.
 3. Axioms. `#print axioms` shows only the axioms the mission allows
@@ -206,16 +208,19 @@ by machine verification is reported as such: "machine-verified against the
 approved statement", not "independently audited".
 
 This does not lower the proof requirements. It changes who must confirm
-them. When an approved mission explicitly asks the Audit Agent to review
-the statements of its definitions or theorems, that review belongs to A and
-is still required. It does not extend to auditing the proofs. The requester
+them. The statements are reviewed once, in the audit of the candidate (A,
+item 2); after implementation the mechanical match of B.1 takes the place
+of any further review. A request in a mission's Verification section for
+the Audit Agent to review statements or results after implementation,
+including in missions written before this rule, is not carried out. The requester
 or the Supervisory Agent may still ask for an independent audit of any
 implementation, and rule 2 of "Role change of 2026-12-06" then applies.
 
 ### C. When a re-audit is required
 
-A new independent audit (A) of the mission is required only when the
-implementation or a revision makes a material change to:
+A material change is made by writing a revised mission candidate, which
+the Audit Agent audits as a newly added candidate (A). This is required
+only when the implementation or a revision makes a material change to:
 
 - the statements: a different theorem, a weaker statement, a changed
   constant or value beyond what the mission allows, or a different
