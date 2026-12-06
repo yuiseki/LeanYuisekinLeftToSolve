@@ -10,6 +10,8 @@ Bounds. Survey and recommended portfolio in
 pre-verification of the three routes in
 [surveys/2026-12-06-leaps-preverification.md](surveys/2026-12-06-leaps-preverification.md)
 (map folding 38 and spherical covering 12 approved by the Audit Agent;
+spherical covering 12 registered on Palomar (000016 v2) and submitted as
+upstream PR #294;
 Heilbronn revised to 54 firm + 1 conditional candidates after REVISE,
 re-audit pending; see PROBLEMS.md).
 The problem plans below are unchanged.
