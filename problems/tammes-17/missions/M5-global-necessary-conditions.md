@@ -3,7 +3,7 @@
 Problem: [tammes-17](../README.md)
 Written: 2026-12-07 by Google Antigravity (Gemini 4 Neon)
 Revised: 2026-12-08 after second REVISE verdict by OpenAI ChatGPT (GPT-6.2)
-Status: DRAFT. Revised 2026-12-08 after REVISE verdict by OpenAI ChatGPT (GPT-6.2); awaiting re-audit (see [AGENTS.md](../../../AGENTS.md#mission-review-and-ready)).
+Status: READY. Approved 2026-12-08 by OpenAI ChatGPT (GPT-6.2) independent audit (mission hash 3c0dc8ad26931fcc6c928c927a5b6110469eae17dc5d06553e84c57dd6d78416).
 
 ## Goal
 

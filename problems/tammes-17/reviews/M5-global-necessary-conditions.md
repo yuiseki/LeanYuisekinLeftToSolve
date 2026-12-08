@@ -1,27 +1,23 @@
 # Review of tammes-17-M5
 
 Mission: missions/M5-global-necessary-conditions.md
-Mission hash: 4ca4f970c3321e6b377846a2551d854a04b006ff5586e9e6caa7308debe44258
+Mission hash: 3c0dc8ad26931fcc6c928c927a5b6110469eae17dc5d06553e84c57dd6d78416
 Reviewer: OpenAI ChatGPT (GPT-6.2), independent audit of 2026-12-08 (recorded at requester's direction; not the mission's author)
 Date: 2026-12-08
-Verdict: REVISE
+Verdict: APPROVE
 
 ## Scope of the review
 
-Audited revised `missions/M5-global-necessary-conditions.md` (`LeanYuisekinLeftToSolve` commit `a76527287835a4ce5225a41bf3cb2b05fcf8b467` and `TammesContactGraphs` commit `7db06b2a8f3648ca4dc3bfd6da4e197da35a3993`), following the prior 2026-12-07 `REVISE` review on hash `678e32717497aae82172463be0add79474b8b7752dae7a0a21a785be637a3098`.
+Audited revised `missions/M5-global-necessary-conditions.md` (`LeanYuisekinLeftToSolve` commit `149e9bf036148df89a8dfa3af3fcc18d0c154629` and `TammesContactGraphs` commit `6246136fd52f702e789a579265636cf7548beabb`, PR #9), following the prior 2026-12-08 `REVISE` review on hash `4ca4f970c3321e6b377846a2551d854a04b006ff5586e9e6caa7308debe44258`. In the same audit pass, OpenAI ChatGPT (GPT-6.2) assessed `tammes-17-M3` as `PASS` and `tammes-17-M4` as `PASS` (with a documentation wording note that `LeanGeometricRigidity/Goal.lean` is transitively imported via `Algebra.lean` while no headline theorem depends on `sorryAx` or `Goal.lean` declarations).
 
 ## Findings
 
-1. Quantifier & face-size defect: The revised draft still places the face-size bound `m ≤ 7` (which relies on convex face perimeter `< 2π`) inside the universal (`∀`) class alongside `deg ≤ 5` and `T(17) ≤ d_hi`. An arbitrary spherical placement or arbitrary contact graph can have non-convex / unnormalized faces or longer boundaries, so `m ≤ 7` belongs strictly to normalized optimal configurations whose contact faces are proved convex with perimeter `< 2π`.
-2. Attainment & normalizability gap: The mission must explicitly state and require proof of (a) existence of a globally optimal 17-point configuration attaining `T(17)` and (b) normalizability of any optimal configuration into a minimal-edge / unshiftable optimal configuration.
-3. Missing integrated completeness condition: Proving individual `∃ X_opt` structural lemmas separately does not imply a single common witness; M5 must require an integrated completeness theorem showing there exists one single globally optimal 17-point configuration simultaneously satisfying ALL adopted structural conditions (with fallbacks applied uniformly).
-4. Fallbacks & candidate-pruning ban: Complete search fallbacks for unproved rattler limits and local forbidden patterns must be preserved alongside the unconditional ban on pruning candidates via unproved conditions.
-5. SDP escalation scope: Even where `BVCert8` alone does not yield the strongest known upper bound, structural theorems should first be formulated to hold under already-verified weaker upper bounds (e.g., `BVCert8`), without making higher-order (`d = 13`) SDP verifier implementation mandatory.
+1. Quantifier & domain discipline: sound. Explicitly separates universal (`∀`) properties on arbitrary separated configurations (`T(17) ≤ d_hi` and `deg(v) ≤ 5` from `d ≥ t_D`, explicitly excluding `m ≤ 7` from `∀`) from joint normalized existential properties (`∃ X_opt`) on a minimal-edge unshiftable witness whose faces are proved convex with perimeter `< 2π`.
+2. Attainment & normalizability: sound. Explicitly requires Lean proofs of existence of a globally optimal 17-point configuration attaining `T(17)` and finite-step minimal-edge / unshiftable normalization preserving `T(17)` separation.
+3. Integrated completeness theorem: sound. Requires ONE common globally optimal witness `X_opt` simultaneously satisfying `T(17)` attainment and every adopted structural property of `L_17(n)` (connectivity, `2/3`-connectivity for `n ≥ 4`, Euler relation `n - E + F = 2`, `deg ∈ {3, 4, 5}`, convex faces of perimeter `< 2π` hence `3 ≤ m ≤ 7`), uniformly with Fallbacks 1–3.
+4. Fallbacks & anti-pruning guarantee: sound. Retains full complete-search Fallbacks 1–3 for any unproved heptagon, rattler-capacity, or local-pattern conditions and enforces an unconditional ban on deleting candidates via unproved rules.
+5. SDP & compute scope: sound. Prioritizes existing verified weaker upper bounds (e.g. `LeanGeodesy`) without requiring a higher-order (`d = 13`) SDP verifier, prohibits unlicensed `EM8`, and enforces serial shared-cgroup execution under `app-tammes17research.slice` within the shared 10 CPU-hour cap.
 
 ## Required changes (if REVISE or REJECT)
 
-1. Remove `m ≤ 7` (convex face perimeter `< 2π` bound) from the universal `∀` conditions on arbitrary spherical configurations/graphs, restricting it to normalized configurations proved to have convex faces of perimeter `< 2π`.
-2. Explicitly add Lean proof requirements for global optimum attainment (`∃ X_opt` attaining `T(17)`) and normalizability into an unshiftable minimal-edge optimal configuration.
-3. Require a single integrated completeness theorem establishing existence of ONE globally optimal configuration simultaneously satisfying ALL adopted structural conditions in `L_17(n)` (with Fallbacks 1–3).
-4. Retain full complete-search fallbacks for unproved heptagon, rattler-capacity, and local-pattern conditions, and retain the unconditional ban on candidate deletion via unproved conditions.
-5. Prioritize structural theorems valid under existing verified weaker upper bounds (`BVCert8`, etc.), removing any mandatory requirement to implement a higher-order (`d = 13`) SDP verifier.
+None.
