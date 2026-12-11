@@ -6,7 +6,7 @@ our own progress. Sources for each row are in `problems/<id>/` (for rows with
 a brief), in [surveys/2026-12-05-shortlist-verification.md](surveys/2026-12-05-shortlist-verification.md),
 or in [surveys/2026-12-05-breadth-survey.md](surveys/2026-12-05-breadth-survey.md).
 
-Last updated: 2026-12-11 (reconciled spherical covering PR #294 merge and tammes-17 M1–M5 progress).
+Last updated: 2026-12-11 (reconciled spherical covering PR #294 merge, tammes-17 M1–M5 progress, and M6 mathematical pruning survey/DRAFT).
 
 ## Briefed
 
@@ -14,7 +14,7 @@ Last updated: 2026-12-11 (reconciled spherical covering PR #294 merge and tammes
 |---|---|---|---|---|---|
 | [rectilinear-crossing-k28](problems/rectilinear-crossing-k28/) | Is cr̄(K28) 7233 or 7234? | geometric graphs, crossings | open | READY | gap 1; M0, M1, M2, M3 approved by the Audit Agent |
 | [erdos-106-f10](problems/erdos-106-f10/) | Is f(10) = 3 (squares in a square, side sum)? | packing | open | READY | last case of Erdős 106's question after f(17) > 4; M1, M2 approved by independent review; H1 withdrawn |
-| [tammes-17](problems/tammes-17/) | Tammes problem, 17 points | spherical codes | open | ACTIVE | Lean-proved 51.0903285516° <= T(17) < 53.1301023542° (literature SDP upper bound 51.54865° not Lean-checked); M1 Stage 0 pilot PASS; M3 PASS; M4 PASS (local only); M5 mathematical SC1–SC3 complete (PR #13, CI 48669293853; Task 4 & operational closure pending); M2 DRAFT (needs m <= 7 re-evaluation); global optimality open |
+| [tammes-17](problems/tammes-17/) | Tammes problem, 17 points | spherical codes | open | ACTIVE | Lean-proved 51.0903285516° <= T(17) < 53.1301023542° (literature SDP upper bound 51.54865° not Lean-checked); M1 Stage 0 pilot PASS; M3 PASS; M4 PASS (local only); M5 mathematical SC1–SC3 complete (PR #13, CI 48669293853; Task 4 & operational closure pending); M6 DRAFT (mathematical pruning strategy surveyed, awaiting independent audit); M2 DRAFT (unchanged; revise after M6); global optimality open |
 | [circle-in-circle-21](problems/circle-in-circle-21/) | 21 unit circles in a circle | packing | open | INVESTIGATING | 2026 method public and cheap (exact rational branch and bound, minutes for 15 to 20); nothing on 21 yet; next brief |
 
 ## Bound-improvement campaigns (Leaps in Bounds, temporary priority from 2026-12-06)

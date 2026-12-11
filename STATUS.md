@@ -49,12 +49,13 @@ are enforced by `scripts/check_ready.py`. `tammes-17-M2` remains `DRAFT`
 | [M3 Danzer algebraic](problems/tammes-17/missions/M3-danzer-algebraic-characterization.md) | tammes-17 | READY | [APPROVE](problems/tammes-17/reviews/M3-danzer-algebraic-characterization.md) | PASS (`7db06b2`) |
 | [M4 local optimality](problems/tammes-17/missions/M4-quantitative-local-optimality.md) | tammes-17 | READY | [APPROVE](problems/tammes-17/reviews/M4-quantitative-local-optimality.md) | PASS, local only (`6246136`) |
 | [M5 global necessary conditions](problems/tammes-17/missions/M5-global-necessary-conditions.md) | tammes-17 | READY | [APPROVE](problems/tammes-17/reviews/M5-global-necessary-conditions.md) | SC1–SC3 mathematically complete (`d2d3248`, PR #13); Task 4 & operational closure pending |
+| [M6 mathematical search-space reduction](problems/tammes-17/missions/M6-mathematical-search-space-reduction.md) | tammes-17 | DRAFT | pending | Surveyed (`2026-12-11`), DRAFT awaiting independent audit (`M6a`–`M6d`); no proof work started |
 | [M1 search f(10)](problems/erdos-106-f10/missions/M1-search-f10.md) | erdos-106-f10 | READY | [APPROVE](problems/erdos-106-f10/reviews/M1-search-f10.md) | — |
 | [M2 proof f(10)](problems/erdos-106-f10/missions/M2-proof-f10.md) | erdos-106-f10 | READY | [APPROVE](problems/erdos-106-f10/reviews/M2-proof-f10.md) | — |
 
 ## Research in progress
 
-- **`tammes-17` (`ACTIVE`)**: `TammesContactGraphs` (`main` `d2d3248ecf43c500ca5091a9d93de4c69a7899b3`) has completed M1 Stage 0 pilot (`PASS`), M3 (`PASS`), M4 (`PASS`, local only), and M5 mathematical SC1–SC3 (PR #13, CI run `48669293853`). Remaining: M5 Task 4 numerical counterexample screening, M5 operational final closure, M2 (`DRAFT`) redesign/audit/execution, and global optimality of `T(17)`.
+- **`tammes-17` (`ACTIVE`)**: `TammesContactGraphs` (`main` `d2d3248ecf43c500ca5091a9d93de4c69a7899b3`) has completed M1 Stage 0 pilot (`PASS`), M3 (`PASS`), M4 (`PASS`, local only), and M5 mathematical SC1–SC3 (PR #13, CI run `48669293853`). Search-space reduction survey ([surveys/2026-12-11-tammes-17-mathematical-pruning-strategy.md](surveys/2026-12-11-tammes-17-mathematical-pruning-strategy.md)) and [M6](problems/tammes-17/missions/M6-mathematical-search-space-reduction.md) (`DRAFT`, awaiting independent audit) are drafted. Remaining: M5 Task 4 numerical counterexample screening, M5 operational final closure, M6 audit/execution, M2 (`DRAFT`) redesign/audit/execution, and global optimality of `T(17)`.
 - **`leaps-spherical-covering-19-30` (`ACTIVE` bound-improvement campaign)**: M1 (`N = 19..30`, 12 lower bounds) registered on Palomar (`PALOMAR-2026-12-03-000016` v2, 19 theorems) and merged into `daniel-munro/leaps-in-bounds` PR #294 (`36eab64`, 2026-12-07); historical self-review reconciled in `problems/leaps-spherical-covering-19-30/status.md`.
 
 ## Open items for the main agent
