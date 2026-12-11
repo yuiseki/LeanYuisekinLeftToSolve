@@ -18,14 +18,15 @@ Specifically, M6 aims to:
 3. Run a **rigorous bounded measurement pilot** (`M6c`: `n = 9..14`, `≤ 1` CPU-hour) comparing baseline M5 vs. proved M6 filters on identical input streams with full stratification, ablation, and completed-vs-truncated reporting,
 4. Stop at an explicit **human approval gate (`M6d`)** after pilot review (never auto-started) to decide on optional narrow-band 7-gon research (Track B2), optional `LeanGeodesy` `BVCert8` upper-bound tightening (Track D1), and M2 redesign, while explicitly rejecting a new `d = 13` SDP verifier (`BVCert13`).
 
-## Repository
+## Repository & Governance Boundary
 
-- **Implementation repository** (no changes made until M6 is approved `Status: READY`): [`yuiseki/TammesContactGraphs`](https://github.com/yuiseki/TammesContactGraphs) (new modules under `TammesContactGraphs/GlobalOpt/`, e.g., `Pruning.lean`, `IntervalSplit.lean`, `RattlerCapacity.lean`, `M6Completeness.lean`, plus locked trusted-statement verification file; zero modifications to frozen M3/M4 files and zero breaking changes to existing public M5 theorem signatures).
+- **Governance repository (`yuiseki/LeanYuisekinLeftToSolve`)**: Strictly Markdown + Git research governance. Holds this mission specification and the frozen trusted statement specification [../statements/M6.md](../statements/M6.md) (extracted Lean block SHA-256: `1125a5c49f339cae14ec1315fc12f620ce396d5904df196a5490cff711e8a1be`). Contains **zero** `.lean` files, `lean-toolchain`, `lakefile`, Mathlib dependencies, or Lean-build CI.
+- **Implementation repository (`yuiseki/TammesContactGraphs`)** (no changes made until M6 is approved `Status: READY`): [`yuiseki/TammesContactGraphs`](https://github.com/yuiseki/TammesContactGraphs) (baseline `main` `d2d3248ecf43c500ca5091a9d93de4c69a7899b3`, Lean `v4.35.0`). After `READY` approval, extracts `TammesContactGraphs/GlobalOpt/M6TrustedStatements.lean` verbatim from the approved commit of [../statements/M6.md](../statements/M6.md), adds new proof modules under `TammesContactGraphs/GlobalOpt/` (e.g., `Pruning.lean`, `IntervalSplit.lean`, `RattlerCapacity.lean`, `M6Completeness.lean`), adds `scripts/CheckM6StatementMatch.lean` and `scripts/AxiomsM6.lean`, and registers all new modules in `scripts/verify_lean_ci.sh` `BUILD_TARGETS`. Zero modifications to frozen M3/M4 files and zero breaking changes to existing public M5 theorem signatures.
 - **Read-only dependencies**: `LeanGeodesy` (`65757cd`, optional `BVCert8` only after `M6d` human approval). Do NOT modify read-only reference repositories.
 
 ## Background to read first
 
-- [../README.md](../README.md), [../status.md](../status.md), [M5](M5-global-necessary-conditions.md), [M2](M2-contact-graphs-17.md).
+- [../README.md](../README.md), [../status.md](../status.md), [../statements/M6.md](../statements/M6.md), [M5](M5-global-necessary-conditions.md), [M2](M2-contact-graphs-17.md).
 - [../../../surveys/2026-12-11-tammes-17-mathematical-pruning-strategy.md](../../../surveys/2026-12-11-tammes-17-mathematical-pruning-strategy.md) (revised Tracks A–E, corrected `ℤ` Euler identities, simplified A3 proof, refined A1–A4 / B1–B3 / Danzer regression framing, and rejected strategies).
 - [../../../surveys/2026-12-07-tammes-17-assets-and-strategy.md](../../../surveys/2026-12-07-tammes-17-assets-and-strategy.md) (refuted arbitrary-triangle area counterexample).
 
@@ -83,7 +84,8 @@ All mandatory and proved optional conditions inside `AdmissibleL17Pruned` must h
 
 ### Sub-Phase `M6c`: Corrected `ℤ` Euler Identities, Optional Area Bound, and Bounded Measurement Pilot
 
-1. **C1a (`activeMap_euler_degree_face_identities` — Mandatory, stated over `ℤ`)**:
+1. **C1a (`activeMap_euler_degree_face_identities` — Mandatory Consistency Check / Invariant Audit, stated over `ℤ`)**:
+   - *Role*: Explicitly a **consistency check / invariant audit**—**NOT** an independent combinatorial pruning filter over already-Euler-2 maps (every valid Euler-2 combinatorial map with vertex degrees in `[3, 5]` and face lengths in `[3, 7]` already satisfies these identities automatically; in `M6c`, C1a serves as a sanity/audit assertion on filter inputs and outputs and is expected to yield `0` additional eliminations on valid Euler-2 `plantri` streams).
    - *Base relations (in `ℤ`, never `Nat` truncated subtraction)*:
      - `n = n3 + n4 + n5`
      - `2 * E = 3 * n3 + 4 * n4 + 5 * n5`
@@ -100,9 +102,9 @@ All mandatory and proved optional conditions inside `AdmissibleL17Pruned` must h
    - *Target*: Prove `Area(◇) ≥ 2 * A_3(uOpt17)` along `(1 + x) * (1 + y) = 4 * u ^ 2` for `x, y ≤ u`, yielding `f_3 + 2 * f_4 ≤ 32` (Danzer `N = 17` regression check: `30 ≤ 32`). If deferred or blocked within budget, omit from the mandatory core without blocking `M6c`.
 
 3. **Bounded Measurement Pilot (`n = 9..14`, `≤ 1` CPU-hour — Mandatory)**:
-   - *Input parity*: Run the baseline M5 filter (`independent_class_filter.c`) and the new M6 filter (`independent_class_filter_m6.c`) on the **exact same `plantri` input stream** for every stratum.
-   - *Stratification*: Report results stratified by `(n, face_size_bound ∈ {m ≤ 6, m ≤ 7}, rattler_count k = 17 - n)` for `n ∈ {9, 10, 11, 12, 13, 14}`.
-   - *Ablation*: Report **individual** pass counts for each newly proved condition (A1, A3, A4, C1a, plus optional C1b/B3 if proved) AND **combined** pass counts.
+   - *Selectable common baseline (`m = 6` / `m = 7`) & input parity*: Note that existing `scripts/independent_class_filter.c` hardcodes `flen > 6` (supporting `m ≤ 6` only). M6c must therefore provide a **selectable common baseline filter** supporting `--max-face 6` and `--max-face 7` (matching M5's `m ≤ 6` upper-regime and `m ≤ 7` full-fallback classes), and run both the selectable baseline filter and the new M6 filter (`independent_class_filter_m6.c`) on the **exact same `plantri` input stream** for every `(n, max_face)` stratum.
+   - *Stratification vs. geometric rattler placeability*: Report results stratified by `(n, face_size_bound ∈ {m ≤ 6, m ≤ 7}, rattler_count k = 17 - n)` for `n ∈ {9, 10, 11, 12, 13, 14}`. Explicitly distinguish **combinatorial rattler-count stratification** (`k = 17 - n` active-core stratum, where Lean-proved M5/M6 combinatorial conditions only check `k = 0 ∨ f_6 + f_7 ≥ 1`—or `f_6 + f_7 ≥ k` only if optional B3 is proved and `m ≤ 6`) from **geometric placeability** of `k` mutually separated rattlers inside spherical `6`-/`7`-gons, which is **not** decided by combinatorial graph filtering.
+   - *Ablation*: Report **individual** pass counts for each newly proved pruning condition (`A1`, `A3`, `A4`, plus optional `C1b`/`B3` if proved), separate **invariant-audit** confirmation for `C1a` (expected `0` additional eliminations on valid Euler-2 streams), AND **combined** pass counts.
    - *Completeness of strata & timing separation*: Explicitly label every stratum as either `COMPLETED` or `BUDGET_TRUNCATED`, and report **pass counts** separately from **generation CPU time** and **filter CPU time**.
    - *Strict analytical prohibitions*:
      - Do **NOT** treat post-filter reduction as generator-time pruning reduction.
@@ -136,38 +138,28 @@ ALL mandatory criteria (**SC1–SC4**) must be kernel-verified in Lean 4 (`v4.35
 
 ## Mechanical Statement Matching Design (`AGENTS.md` Section B.1)
 
-*Design only in this DRAFT; implementation files in `TammesContactGraphs` will be created only after M6 is approved (`Status: READY`).*
+*Frozen in Markdown inside [../statements/M6.md](../statements/M6.md) (automatically included in this mission's `scripts/check_ready.py` hash). Implementation files in `TammesContactGraphs` will be created only after M6 is approved (`Status: READY`).*
 
-1. **Pre-Execution Lock**: Before execution begins (at `READY` approval), lock the exact Lean types, hypotheses, and definitions of the M6 headline theorems (`admissibleL17Pruned_of_minEdgeOptimal17`, `admissibleL17Pruned_implies_admissibleL17`, `tammes17_m6_integrated_completeness`, and the core A1–A4 / B1 / C1a statement signatures) in a dedicated trusted statement file (e.g., `TammesContactGraphs/GlobalOpt/M6TrustedStatements.lean`) and record its **SHA-256 hash** in the mission approval / verification record.
-2. **Draft Trusted Statement Signatures**:
-   ```lean
-   -- Locked headline theorem types (schematic draft; exact namespaces/predicates
-   -- to be frozen verbatim upon M6 approval before implementation begins):
-   def Trusted_admissibleL17Pruned_of_minEdgeOptimal17 : Prop :=
-     ∀ p : Fin 17 → UnitSphere, IsMinEdgeOptimal17 p → AdmissibleL17Pruned p
-
-   def Trusted_admissibleL17Pruned_implies_admissibleL17 : Prop :=
-     ∀ p : Fin 17 → UnitSphere, AdmissibleL17Pruned p → AdmissibleL17 p
-
-   def Trusted_tammes17_m6_integrated_completeness : Prop :=
-     ∃ p : Fin 17 → UnitSphere, IsMinEdgeOptimal17 p ∧ AdmissibleL17Pruned p
-   ```
-   *(All helper predicates referenced by `AdmissibleL17Pruned`—specifically the A1–A4, B1, and C1a field definitions over `ℤ` and `ℝ`—must also be defined or frozen inside the trusted statement module so that weakening a predicate definition is caught by the hash lock.)*
-3. **Mechanical CI Check**: A dedicated check file (`scripts/CheckM6StatementMatch.lean`, run in GitHub Actions CI) imports both the locked trusted file and the implementation module and verifies exact type equality via `Iff.rfl` (e.g., `example : (<ImplType>) ↔ (<TrustedType>) := Iff.rfl`, plus `example : Trusted_... := impl_...`), while CI verifies that the SHA-256 of `M6TrustedStatements.lean` matches the approved hash verbatim.
-4. **Mandatory Negative Control**: CI / `unittest` includes an automated negative-control test that copies `CheckM6StatementMatch.lean` into a temporary check with a mutated hypothesis or conclusion (e.g., weakening `AdmissibleL17Pruned` or altering a constant in the `ℤ` Euler identity) and asserts that `lake env lean` **fails** with a non-zero exit code.
-5. **Anti-Tampering Rule**: Post-hoc copying of implementation statements into the trusted statement file is strictly prohibited; any change to the locked trusted statement file constitutes a material change under `AGENTS.md` section C requiring re-audit.
+1. **Pre-Execution Lock & Extraction from Governance Repo**: The complete, zero-placeholder Lean 4 statement specification—including `M5CommonMapWitness`, all mandatory A1–A4 / B1 / C1a helper predicates, `AdmissibleL17Pruned`, all 12 mandatory track theorem types, and all 3 integrated completeness theorem types—is frozen in [../statements/M6.md](../statements/M6.md) with deterministic extraction SHA-256 `1125a5c49f339cae14ec1315fc12f620ce396d5904df196a5490cff711e8a1be`. Upon `Status: READY` approval, execution in `TammesContactGraphs` extracts `TammesContactGraphs/GlobalOpt/M6TrustedStatements.lean` verbatim from the approved `LeanYuisekinLeftToSolve` commit SHA using the extraction rule in [../statements/M6.md](../statements/M6.md).
+2. **Mechanical CI Check (`TammesContactGraphs`)**: A dedicated check file (`scripts/CheckM6StatementMatch.lean`, executed inside `TammesContactGraphs` GitHub Actions CI) imports both `TammesContactGraphs.GlobalOpt.M6TrustedStatements` and the implementation module(s) and verifies exact definitional type equality via `Iff.rfl` for all 15 locked `Trusted_*` statements (plus direct term-type checking `example : Trusted_... := ...`), while CI checks that the SHA-256 of `TammesContactGraphs/GlobalOpt/M6TrustedStatements.lean` equals `1125a5c49f339cae14ec1315fc12f620ce396d5904df196a5490cff711e8a1be` verbatim.
+3. **Predicate Definition Preservation**: Because `M5CommonMapWitness`, every A1–A4 / B1 / C1a helper predicate, and `AdmissibleL17Pruned` are defined inside the hash-locked `M6TrustedStatements.lean`, any weakening or mutation of an underlying predicate breaks the SHA-256 check.
+4. **Mandatory Negative Control**: `TammesContactGraphs` CI / `unittest` includes an automated negative-control test that copies `scripts/CheckM6StatementMatch.lean` into a temporary file with a mutated hypothesis, predicate, or constant (e.g., weakening `AdmissibleL17Pruned` or altering a constant in `EulerDegreeFaceIdentitiesInt`) and asserts that `lake env lean` **fails** with a non-zero exit code.
+5. **Anti-Tampering Rule**: Post-hoc copying of statements from `TammesContactGraphs` back into `LeanYuisekinLeftToSolve` is strictly prohibited; any change to [../statements/M6.md](../statements/M6.md) changes this mission's `check_ready.py` hash and constitutes a material change under `AGENTS.md` section C requiring independent re-audit.
 
 ## Verification
 
-- `lake build TammesContactGraphs` (`LEAN_NUM_THREADS=2`), `#print axioms` audit (`scripts/AxiomsM6.lean` + existing `scripts/Axioms.lean` / `scripts/AxiomsM5.lean`), and `scripts/check_lean_hygiene.py` (`0` violations).
-- `AGENTS.md` B.1 mechanical statement-match check (`scripts/CheckM6StatementMatch.lean` + SHA-256 hash check + negative-control mutation test).
-- Danzer `N = 17` (`X_D`) regression test on Lean-proved conditions and `independent_class_filter_m6.c`.
-- Independent GitHub Actions CI run on the implementation PR.
+All Lean and CI verification runs execute in `yuiseki/TammesContactGraphs` via its existing CI entrypoint `.github/workflows/lean-verification.yml` and `bash scripts/verify_lean_ci.sh <subcommand>` (`LEAN_NUM_THREADS=2`):
+
+- **Explicit `BUILD_TARGETS` in `scripts/verify_lean_ci.sh`**: Register all new M6 modules (`TammesContactGraphs.GlobalOpt.M6TrustedStatements`, `Pruning`, `IntervalSplit`, `M6Completeness`, and any proved optional modules) in `BUILD_TARGETS` alongside the existing 11 M3/M4/M5 targets, and run `bash scripts/verify_lean_ci.sh env-info`, `hygiene` (`scripts/check_lean_hygiene.py`, `0` violations), and `build` (clean `lake build "${BUILD_TARGETS[@]}"`).
+- **Kernel Axiom Audit (`cmd_axioms` in `scripts/verify_lean_ci.sh`)**: Extend `verify_axiom_audit_scripts` and `cmd_axioms` to run `scripts/AxiomsM6.lean` alongside existing `scripts/Axioms.lean` (`>= 23` checks) and `scripts/AxiomsM5.lean` (`>= 125` checks), guarding every mandatory M6 theorem and integrated completeness theorem with `#guard_msgs` + `#print axioms` strictly within `[propext, Classical.choice, Quot.sound]`.
+- **`AGENTS.md` B.1 Mechanical Statement Match**: Run `scripts/CheckM6StatementMatch.lean`, SHA-256 verification of `TammesContactGraphs/GlobalOpt/M6TrustedStatements.lean` against `1125a5c49f339cae14ec1315fc12f620ce396d5904df196a5490cff711e8a1be`, and the automated negative-control mutation test in GitHub Actions CI.
+- **Danzer Regression & Pilot Verification**: Confirm Danzer `N = 17` (`X_D`) passes all Lean-proved conditions and `independent_class_filter_m6.c`, and run the bounded `M6c` `n = 9..14` pilot comparing the selectable `m = 6` / `m = 7` common baseline filter against `independent_class_filter_m6.c`.
 
 ## Stop Conditions & Compute Resource Budgets
 
-All M6 Stage 0 compute budgets are framed in **cumulative CPU-hours** consistent with the shared **10.0 CPU-hour** Stage 0 cap (`36,000 s` total; current recorded Linux snapshot `1.4146 CPU-hours`, leaving substantial headroom; separate macOS/CI telemetry logged distinctly):
+All M6 Stage 0 compute budgets are framed in **cumulative CPU-hours** consistent with the shared **10.0 CPU-hour** Stage 0 cap (`36,000 s` total; latest recorded Linux snapshot `1.4146 CPU-hours`; separate macOS/CI telemetry logged distinctly):
 
+- **Mandatory Execution-Start Prerequisite (Stage 0 CPU Ledger Check)**: Before starting ANY M6 Lean build or pilot execution after `Status: READY` approval, inspect the authoritative Stage 0 shared CPU ledger (`outputs/raw/stage0_cpu_ledger.json` on the Linux host) and **confirm `≥ 5.0` CPU-hours remaining** out of the `10.0` CPU-hour shared cap. If `< 5.0` CPU-hours remain (or the authoritative ledger cannot be verified), **do NOT start M6 execution**—stop and report to the human requester.
 - **Lean formalization (`M6a`–`M6c`)**: Hard cumulative cap **`≤ 4.0` CPU-hours** across `M6a`–`M6c` (with `LEAN_NUM_THREADS=2` and no unbounded `maxHeartbeats` escalation). Avoid overly rigid per-checkpoint build-cycle caps so autonomous trial-and-error in Lean is not prematurely aborted; log soft progress checkpoints at `M6a`, `M6b`, and `M6c` completion.
 - **Measurement pilot (`M6c`)**: Hard cap **`≤ 1.0` CPU-hour**, strictly `n = 9..14` only; **zero** `n = 15..17` enumeration.
 - **Combined M6 Stage 0 cap**: **`≤ 5.0` CPU-hours** total (`4.0` Lean + `1.0` pilot), remaining strictly within the shared `10.0` CPU-hour Stage 0 cap.
