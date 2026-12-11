@@ -31,15 +31,18 @@ Responsibilities:
   research briefs and missions. It does not prove, search numerically at
   length, or implement Lean code, and it does not change the existing Lean
   libraries. It does not approve its own missions.
-- Audit Agent: independently audits and approves the ledger and the
-  research missions. Its review records are the only basis for marking a
-  mission READY.
+- Audit Agent: independently audits and approves the mission candidates
+  newly added to the ledger, and nothing else (requester's rule of
+  2026-12-06). Its review records are the only basis for marking a mission
+  READY. Implementation results are accepted by machine verification (see
+  "Independent audit and machine verification").
 - Proof Agent: carries out mathematical research, proof search and Lean
   formalization on approved (READY) missions, in the repository each
   mission names, and reports results with commit SHAs. It does not edit the
   ledger beyond the status lines a mission asks it to update.
-- Supervisory Agent: research strategy, audit of deliverables, coordination
-  between agents, and advice to the requester.
+- Supervisory Agent: research strategy, audit of deliverables when the
+  requester asks for one, coordination between agents, and advice to the
+  requester.
 
 The human requester holds the final decision on everything.
 
@@ -70,7 +73,9 @@ to audit a decision must be in the repository.
    the agent that held the role on that record's date, per the tables
    above.
 2. No agent independently audits its own implementation. This holds for
-   work done before or after the change. In particular, OpenAI Codex
+   work done before or after the change, and for every independent audit of
+   an implementation, whether a mission requires it, a material change
+   triggers it, or the requester asks for it. In particular, OpenAI Codex
    (GPT-6 Luna), the Audit Agent from 2026-12-06, does not audit
    deliverables it implemented as Proof Agent before the change. Who
    implemented what is taken from the ledger (status lines, audit records),
@@ -96,7 +101,8 @@ to audit a decision must be in the repository.
 3. Google Antigravity, the Proof Agent from 2026-12-06, may implement
    missions that it approved as Audit Agent before the change. Approving a
    mission is not auditing an implementation. Its implementations are
-   audited by the Audit Agent under rule 2.
+   accepted by machine verification as described in "Independent audit and
+   machine verification". Any independent audit of them follows rule 2.
 4. Unchanged by the role change: the research plans, the missions and
    their approvals, the proof requirements (axioms, `sorry`,
    `native_decide`, statement faithfulness, certificate rules), the compute
@@ -142,6 +148,103 @@ to audit a decision must be in the repository.
 5. Compute is staged: every mission starts with a Stage 0 pilot of at most
    10 CPU-hours that measures cost; larger runs need the requester's approval
    based on the measurement.
+
+## Independent audit and machine verification
+
+Two different checks apply to different objects.
+
+### A. Independent audit of the research plan (required)
+
+An independent audit by the Audit Agent, recorded under
+`problems/<id>/reviews/` and gating `Status: READY` as described above, is
+required for every mission candidate newly added to the ledger. It is the
+only audit the Audit Agent performs (requester's rule of 2026-12-06), and it
+covers these parts of the candidate:
+
+1. the problem setting: what is open, the sources, and what counts as a
+   result;
+2. the mathematical statements to be proved, including the exact Lean
+   statement or the trusted statement file it must match, and any
+   hypotheses;
+3. the proof strategy and the reductions it relies on;
+4. the novelty claim, including how the result relates to recorded bounds
+   and to other work;
+5. the success conditions;
+6. the stop conditions, including the compute budget.
+
+Machine checking cannot judge these, so they need a reviewer of another
+provider than the author.
+
+### B. Machine verification of implementation results (sufficient)
+
+An implementation result of an approved mission is accepted without an
+independent audit by another AI when all of the following hold and are
+recorded:
+
+1. Statement match. The headline theorems match the approved statements,
+   and the match is checked mechanically. Examples: the Leaps in Bounds
+   checker (`scripts/check_lean.lean`, which builds the statement from the
+   trusted file), Comparator against an approved Challenge file, or
+   `Iff.rfl` against a verbatim copy of the approved statement. Where no
+   such check exists, the result is not accepted under B, and the Main
+   Agent reports it to the requester.
+2. Kernel check. The proofs are checked by the Lean kernel: a clean
+   `lake build`, and kernel replay where the target uses it.
+3. Axioms. `#print axioms` shows only the axioms the mission allows
+   (normally `propext`, `Quot.sound`, `Classical.choice`): no `sorry`, no
+   `native_decide`, no new axioms.
+4. Checks pass. The builds, regression tests and certificate checks that
+   the mission or the target repository prescribes all succeed.
+5. Success condition. The mission's mathematical success condition is met,
+   as stated in the approved mission.
+
+The Proof Agent writes these items into a verification record, with the
+commands, their output or exit status, commit SHAs and toolchain versions,
+in the mission's report and in the target repository. Every item must be
+reproducible from the record by anyone, including the requester. The Main
+Agent may record acceptance in the problem's `status.md` once the record is
+complete, without making any mathematical judgment of its own. Acceptance
+by machine verification is reported as such: "machine-verified against the
+approved statement", not "independently audited".
+
+This does not lower the proof requirements. It changes who must confirm
+them. The statements are reviewed once, in the audit of the candidate (A,
+item 2); after implementation the mechanical match of B.1 takes the place
+of any further review. A request in a mission's Verification section for
+the Audit Agent to review statements or results after implementation,
+including in missions written before this rule, is not carried out. The requester
+or the Supervisory Agent may still ask for an independent audit of any
+implementation, and rule 2 of "Role change of 2026-12-06" then applies.
+
+### C. When a re-audit is required
+
+A material change is made by writing a revised mission candidate, which
+the Audit Agent audits as a newly added candidate (A). This is required
+only when the implementation or a revision makes a material change to:
+
+- the statements: a different theorem, a weaker statement, a changed
+  constant or value beyond what the mission allows, or a different
+  statement file;
+- the hypotheses: a new assumption, a conditional result, or an unproved
+  input;
+- the proof strategy: a route other than the approved one, such as a
+  different reduction, a fallback the mission reserves for the requester's
+  approval, or a numerical or search component that the mission did not
+  plan;
+- the trust boundary: kernel checking replaced by attestation or an
+  external oracle, a new trusted file or checker, a change of the statement
+  source, or a trusted generator in place of a checked one.
+
+Refactoring, performance work, smaller certificates, a stronger value
+proved by the approved route, and toolchain ports that keep the checks of
+B need no re-audit. When in doubt, the Main Agent asks the requester.
+
+### D. Records
+
+Past review and audit records, including those that independently audited
+implementations under the earlier practice (`docs/audits/`), are kept as
+they are and not rewritten. This section changes only what is required from
+2026-12-06 on.
 
 ## Working rules
 
