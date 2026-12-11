@@ -6,7 +6,7 @@ our own progress. Sources for each row are in `problems/<id>/` (for rows with
 a brief), in [surveys/2026-12-05-shortlist-verification.md](surveys/2026-12-05-shortlist-verification.md),
 or in [surveys/2026-12-05-breadth-survey.md](surveys/2026-12-05-breadth-survey.md).
 
-Last updated: 2026-12-06 (Leaps in Bounds campaigns added).
+Last updated: 2026-12-11 (reconciled spherical covering PR #294 merge and tammes-17 M1–M5 progress).
 
 ## Briefed
 
@@ -14,7 +14,7 @@ Last updated: 2026-12-06 (Leaps in Bounds campaigns added).
 |---|---|---|---|---|---|
 | [rectilinear-crossing-k28](problems/rectilinear-crossing-k28/) | Is cr̄(K28) 7233 or 7234? | geometric graphs, crossings | open | READY | gap 1; M0, M1, M2, M3 approved by the Audit Agent |
 | [erdos-106-f10](problems/erdos-106-f10/) | Is f(10) = 3 (squares in a square, side sum)? | packing | open | READY | last case of Erdős 106's question after f(17) > 4; M1, M2 approved by independent review; H1 withdrawn |
-| [tammes-17](problems/tammes-17/) | Tammes problem, 17 points | spherical codes | open | READY | 15, 16 claimed 2026; M1 approved; M2 REVISE (candidate disproof vs. complete resolution conflation) |
+| [tammes-17](problems/tammes-17/) | Tammes problem, 17 points | spherical codes | open | ACTIVE | Lean-proved 51.0903285516° <= T(17) < 53.1301023542° (literature SDP upper bound 51.54865° not Lean-checked); M1 Stage 0 pilot PASS; M3 PASS; M4 PASS (local only); M5 mathematical SC1–SC3 complete (PR #13, CI 48669293853; Task 4 & operational closure pending); M2 DRAFT (needs m <= 7 re-evaluation); global optimality open |
 | [circle-in-circle-21](problems/circle-in-circle-21/) | 21 unit circles in a circle | packing | open | INVESTIGATING | 2026 method public and cheap (exact rational branch and bound, minutes for 15 to 20); nothing on 21 yet; next brief |
 
 ## Bound-improvement campaigns (Leaps in Bounds, temporary priority from 2026-12-06)
@@ -27,7 +27,7 @@ pre-verification: [surveys/2026-12-06-leaps-preverification.md](surveys/2026-12-
 |---|---|---:|---|---|
 | [leaps-map-folding-blocks](problems/leaps-map-folding-blocks/) | Map folding upper bounds below (mn)! | 38 | READY | block decomposition; all 38 integers verified; M1 approved by Audit Agent (Lunnon 1971 check required before submission) |
 | [leaps-heilbronn-convex-position](problems/leaps-heilbronn-convex-position/) | Heilbronn square n = 10 to 36, triangle n = 9 to 36 | 55 | BRIEFED | Trela's 32/h³ and 27/h³ verified; M1 REVISE by Audit Agent, revised 2026-12-06 (square 9 excluded, square 10 conditional, PR #174 is our own note-only PR and adds no literature row; 54 firm + 1 conditional); DRAFT, re-audit pending |
-| [leaps-spherical-covering-19-30](problems/leaps-spherical-covering-19-30/) | Spherical covering lower bounds, N = 19 to 30 | 12 | ACTIVE | integer-degree method; M1 implemented; Palomar PALOMAR-2026-12-03-000016 v2 registered; 12 attested certificates in upstream PR #294 (pending maintainer review) |
+| [leaps-spherical-covering-19-30](problems/leaps-spherical-covering-19-30/) | Spherical covering lower bounds, N = 19 to 30 | 12 | ACTIVE | integer-degree method; M1 implemented (88ee372, CI 47581307475); Palomar PALOMAR-2026-12-03-000016 v2 registered (19 theorems: 7 earlier + 12 new); 12 attested certificates merged in upstream PR #294 (36eab64, 2026-12-07); accepted by machine verification (not an independent AI audit); bound improvements only, spherical covering problem itself remains open |
 
 ## Discovered, not yet investigated
 
