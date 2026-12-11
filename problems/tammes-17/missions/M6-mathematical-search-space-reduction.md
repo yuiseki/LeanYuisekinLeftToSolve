@@ -1,7 +1,7 @@
 # Mission tammes-17-M6: mathematical search-space reduction for optimal-value determination
 
 Problem: [tammes-17](../README.md)
-Written: 2026-12-11 by Gemini 4 Neon (under explicit requester permission for research drafting only)
+Written: 2026-12-11 by Gemini 4 Neon (revised 2026-12-11 following Supervisory Review `REVISE` on `d758c48`; under explicit requester permission for research drafting only)
 Status: DRAFT. Awaiting independent Audit Agent review before any Lean proof implementation or pilot execution.
 
 ## Goal
@@ -13,94 +13,171 @@ tammes17 = Real.arccos Danzer17.uD
 (equivalently, via `ultimate_goal_iff_tammes17_eq` in `GlobalOpt/Attainment.lean`, `∀ X : Fin 17 → Danzer17.E3, (∀ i, ‖X i‖ = 1) → ∃ i j, i ≠ j ∧ Danzer17.uD ≤ ⟪X i, X j⟫`).
 
 Specifically, M6 aims to:
-1. Prove **low-cost, high-impact local combinatorial prohibitions** (Track A1–A4) jointly on the same canonical minimal-edge optimal witness `p` and active contact map `M` from M5, without weakening `AdmissibleL17`,
-2. Prove the **exact interval split at `2π / 7`** (Track B1), cleanly separating the `m ≤ 6` upper regime `[2π / 7, arccos(3/5))` from the narrow `0.3382°` lower regime `[arccos uD, 2π / 7)`, and tighten **rattler capacity** for 6-gons (Track B3),
-3. Prove **aggregate Euler/degree/face and rhombus-area inequalities** (Track C), and run a **bounded small pilot** (`n = 9..14`, `≤ 1` CPU-hour) to measure actual pruning ratios before revising M2's search architecture and compute budget,
-4. Decide at a structured gate (`M6d`) whether to pursue narrow-band 7-gon elimination (Track B2) and/or `LeanGeodesy` `BVCert8` upper-bound tightening (Track D1), while explicitly rejecting a new `d = 13` SDP verifier (`BVCert13`),
-5. Preserve **M5 Fallbacks 1–3** for any condition not formally proved in Lean 4, and verify every new pruning rule against the **Danzer `N = 17` positive control** (`X_D`).
+1. Prove **mandatory local combinatorial prohibitions** (Track A1–A4), the **exact interval split at `2π / 7`** (Track B1), and **corrected `ℤ` Euler–degree–face identities** (Track C1a) jointly on the **same single canonical minimal-edge optimal witness `p` and the same single active contact map `M`** from M5, packaged into `AdmissibleL17Pruned` with explicit integrated completeness theorems and `AGENTS.md` B.1 mechanical statement matching,
+2. Optionally evaluate and (if feasible within budget) prove **hexagon rattler capacity** (Track B3) and the **rhombus-area bound** (Track C1b), cleanly preserving **M5 Fallbacks 1–3** for any optional target not formally proved in Lean 4,
+3. Run a **rigorous bounded measurement pilot** (`M6c`: `n = 9..14`, `≤ 1` CPU-hour) comparing baseline M5 vs. proved M6 filters on identical input streams with full stratification, ablation, and completed-vs-truncated reporting,
+4. Stop at an explicit **human approval gate (`M6d`)** after pilot review (never auto-started) to decide on optional narrow-band 7-gon research (Track B2), optional `LeanGeodesy` `BVCert8` upper-bound tightening (Track D1), and M2 redesign, while explicitly rejecting a new `d = 13` SDP verifier (`BVCert13`).
 
 ## Repository
 
-- **Implementation repository**: [`yuiseki/TammesContactGraphs`](https://github.com/yuiseki/TammesContactGraphs) (new modules under `TammesContactGraphs/GlobalOpt/`, e.g., `Pruning.lean`, `RattlerCapacity.lean`, `IntervalSplit.lean`, extending `Completeness.lean` without modifying frozen M3/M4 files or breaking existing M5 theorem signatures).
-- **Read-only dependencies**: `LeanGeodesy` (`65757cd`, optional `BVCert8` in `M6d` only). Do NOT modify read-only reference repositories.
+- **Implementation repository** (no changes made until M6 is approved `Status: READY`): [`yuiseki/TammesContactGraphs`](https://github.com/yuiseki/TammesContactGraphs) (new modules under `TammesContactGraphs/GlobalOpt/`, e.g., `Pruning.lean`, `IntervalSplit.lean`, `RattlerCapacity.lean`, `M6Completeness.lean`, plus locked trusted-statement verification file; zero modifications to frozen M3/M4 files and zero breaking changes to existing public M5 theorem signatures).
+- **Read-only dependencies**: `LeanGeodesy` (`65757cd`, optional `BVCert8` only after `M6d` human approval). Do NOT modify read-only reference repositories.
 
 ## Background to read first
 
 - [../README.md](../README.md), [../status.md](../status.md), [M5](M5-global-necessary-conditions.md), [M2](M2-contact-graphs-17.md).
-- [../../../surveys/2026-12-11-tammes-17-mathematical-pruning-strategy.md](../../../surveys/2026-12-11-tammes-17-mathematical-pruning-strategy.md) (Tracks A–E, 10-column evaluation matrix, Danzer `N = 17` positive control, and rejected strategies).
-- [../../../surveys/2026-12-07-tammes-17-assets-and-strategy.md](../../../surveys/2026-12-07-tammes-17-assets-and-strategy.md) (refuted triangle-area bound counterexample).
+- [../../../surveys/2026-12-11-tammes-17-mathematical-pruning-strategy.md](../../../surveys/2026-12-11-tammes-17-mathematical-pruning-strategy.md) (revised Tracks A–E, corrected `ℤ` Euler identities, simplified A3 proof, refined A1–A4 / B1–B3 / Danzer regression framing, and rejected strategies).
+- [../../../surveys/2026-12-07-tammes-17-assets-and-strategy.md](../../../surveys/2026-12-07-tammes-17-assets-and-strategy.md) (refuted arbitrary-triangle area counterexample).
+
+## Epistemic Status of Danzer's `N = 17` Regression Positive Control (`X_D`)
+
+- **What is proved vs. unproved**: Exact algebraic realizability of `X_D` at `u_D` (M3) and quantitative local optimality around `X_D` (M4) are proved in Lean 4. **`IsOptimal17 X_D` and `IsMinEdgeOptimal17 X_D` are NOT proved.** M6 makes no claim that `X_D` is a global optimum or minimal-edge global optimum of `T(17)`.
+- **Role in M6**: Checking `X_D` (`n = 17, E = 34, F = 19, n_3 = 4, n_4 = 9, n_5 = 4, f_3 = 8, f_4 = 11, f_5 = f_6 = f_7 = 0`) is strictly a **regression test** on local/combinatorial constraints and exact `ℤ` Euler identities—**never** a proof or substitute for pruning soundness.
+- **Target quantification boundary**: All M6 pruning conditions are proved for the full certified interval `d ∈ [Real.arccos Danzer17.uD, Real.arccos (3 / 5))` (`u ∈ (3 / 5, Danzer17.uD]`), which includes the equality boundary `d = d_D`, so `X_D` must satisfy every M6 condition. Any future **strict-improvement** filter targeting `d > d_D` (`u < u_D`) could legitimately exclude `X_D` on the equality boundary; target quantification (`d ≥ d_D` vs. `d > d_D`) must always be stated explicitly.
 
 ## Sub-Phases (`M6a`–`M6d`) and Exact Theorem Candidates
 
-All new pruning conditions must hold **jointly** on the single canonical minimal-edge optimal witness `p` and active contact map `M` from `exists_activeMap` (`GlobalOpt/SphericalFaces.lean:2731`) and `admissibleL17_of_minEdgeOptimal17` (`GlobalOpt/Completeness.lean`), and must be satisfied by Danzer's `N = 17` configuration `X_D` (positive control).
+All mandatory and proved optional conditions inside `AdmissibleL17Pruned` must hold **simultaneously on ONE common configuration `p : Fin 17 → UnitSphere` and ONE common active contact map `M`** (never via separate existential quantifiers `∃ M₁, ... ∧ ∃ M₂, ...`).
 
-### Sub-Phase `M6a`: Active-Map Vertex Angle Sum and Local Prohibitions (P0 — Mandatory Core)
+### Sub-Phase `M6a`: Active-Map Vertex Angle Sum & Local Prohibitions (Mandatory Core)
 
-1. **A1 (`admissible_deg3_at_most_one_triangle`)**:
+1. **A1 (`admissible_deg3_neighbor_at_most_one_edge` and `admissible_deg3_at_most_one_triangle`)**:
    - *Reused asset*: `unshiftable_deg3_neighbor_at_most_one_edge` (`GlobalOpt/Normalization.lean:516`).
-   - *Target*: Wire directly into `AdmissibleL17Pruned` so that every degree-3 active vertex `v` has at most one contact edge among its 3 neighbors (equivalently, at most one incident 3-face).
-2. **A2 (`activeMap_vertex_angle_sum_eq_two_pi`)**:
-   - *Reused asset*: `RotPolarOrdered` (`GlobalOpt/SphericalFaces.lean:1417`), `initial_rotPolarOrdered` (`L1518`), `deleteEdge_rotPolarOrdered` (`L1744`), `inner_sphericalCross_frame_sin` (`L1443`), and `exists_activeMap_aux` (`L2697`), which already maintains `RotPolarOrdered` inductively.
-   - *Target*: Expose `RotPolarOrdered (activeCorePts p) M` from `exists_activeMap` (preserving backward compatibility via a companion theorem or extended record) and prove that at every active vertex `v`, the sum of the `M.vertexDeg v` incident face corner angles equals `2 * Real.pi`.
-3. **A3 (`spherical_rhombus_gram_eq`, `rhombus_corner_angle_le_two_alpha`, `no_adjacent_deg5_in_rhombus`)**:
-   - *Reused asset*: `cos_sphericalInteriorAngle_eq` (`ContactGeom.lean:417`), `contact_corner_angle_ge_alphaD` (`ContactGeom.lean:457`), `uOpt17_bounds` (`Attainment.lean:212`), and A2.
-   - *Targets*:
-     - Exact 4×4 Gram determinant factorization for a unit-sphere rhombus of side cosine `u` and diagonals `x, y`: `(1 - x) * (1 - y) * ((1 + x) * (1 + y) - 4 * u ^ 2) = 0`, yielding `(1 + x) * (1 + y) = 4 * u ^ 2`.
-     - Universal rhombus corner upper bound `θ ≤ 2 * arccos (u / (1 + u))` (from `x ≤ u`).
-     - Degree-5 corner upper bound `θ ≤ 2 * Real.pi - 4 * arccos (u / (1 + u))` (strictly `< 96°`, `cos θ > -1 / 9` on `u ∈ (3/5, 629/1000]`).
-     - Prohibition: no 4-face of `M` has two adjacent vertices of degree 5.
-4. **A4 (`no_five_triangles_at_deg5`, `no_four_triangles_at_deg4`, `no_three_tri_one_rhom_at_deg4`, `no_one_tri_two_rhom_at_deg3`)**:
-   - *Reused asset*: A2, A3 (`θ_rhom ≤ 2α(u)`), and `5 * arccos (3 / 8) < 2 * Real.pi`.
-   - *Target*: Prove that no active vertex of `M` has incident face-size multiset `(5; 3,3,3,3,3)`, `(4; 3,3,3,3)`, `(4; 3,3,3,4)`, or `(3; 3,4,4)` (and, combining with A1, every degree-3 vertex has either `(3; 4,4,4)` or at least one incident face of size `≥ 5`).
+   - *Exact distinction*:
+     - (i) **Neighbor-edge bound**: Every active vertex `v` of degree 3 has at most 1 contact edge among its 3 contact neighbors.
+     - (ii) **Incident-triangle bound**: Every active vertex `v` of degree 3 is incident to at most 1 triangle (3-face) in `M`.
+   - Derive (ii) from (i) (two distinct incident 3-faces at a degree-3 vertex share a common neighbor adjacent to both remaining neighbors, producing 2 edges among the 3 neighbors). Do **not** claim an unnecessary reverse equivalence.
 
-### Sub-Phase `M6b`: Interval Split at `2π / 7` and Rattler Capacity (P1)
+2. **A2 (`exists_activeMap_with_rotPolarOrdered` and `activeMap_vertex_angle_sum_eq_two_pi`)**:
+   - *Reused asset*: `RotPolarOrdered` (`SphericalFaces.lean:1417`), `initial_rotPolarOrdered` (`L1518`), `deleteEdge_rotPolarOrdered` (`L1744`), `inner_sphericalCross_frame_sin` (`L1443`), and `exists_activeMap_aux` (`L2697`), which already maintains `RotPolarOrdered` inductively.
+   - *Non-breaking common-witness requirement*: Do NOT alter existing public M5 theorem signatures (`exists_activeMap`, `admissibleL17_of_minEdgeOptimal17`, `tammes17_m5_integrated_completeness`). Provide a companion theorem (or common-witness predicate) guaranteeing that **ONE single active map `M`** simultaneously satisfies `RotPolarOrdered (activeCorePts p) M` and ALL M5 conditions (3-connectivity, `eulerChar = 2`, strictly convex faces with perimeter `< 2π` and `3 ≤ faceLen ≤ 7`, and unique rattler assignment to 6- or 7-gons).
+   - *Target*: Prove that at every active vertex `v` of `M`, the sum of the `M.vertexDeg v` incident face corner angles (each in `(0, π)` by strict convexity) equals `2 * Real.pi`.
 
-1. **B1 (`tammes17_interval_split_two_pi_div_seven`)**:
+3. **A3 (`spherical_rhombus_gram_eq`, `rhombus_corner_angle_le_two_alpha`, `cos_two_pi_sub_four_alpha_gt_neg_one_ninth`, `no_adjacent_deg5_in_rhombus`)**:
+   - *Exact hypotheses*: Four pairwise distinct vertices `a, b, c, e : UnitSphere` forming a strictly convex 4-face (rhombus) of side cosine `u ∈ (3 / 5, 629 / 1000]` (`⟪a, b⟫ = ⟪b, c⟫ = ⟪c, e⟫ = ⟪e, a⟫ = u`), with diagonals `x = ⟪a, c⟫ ≤ u < 1` and `y = ⟪b, e⟫ ≤ u < 1`, and interior angles `θ_a, θ_b ∈ (0, π)`.
+   - *Targets (all proved as general algebraic/analytic theorems over `ℝ`, never from a finite rational grid)*:
+     - General 4×4 Gram determinant identity: `(1 - x) * (1 - y) * ((1 + x) * (1 + y) - 4 * u ^ 2) = 0`, yielding `(1 + x) * (1 + y) = 4 * u ^ 2` (since `x, y < 1`).
+     - Universal rhombus corner upper bound: `θ_a ≤ 2 * Real.arccos (u / (1 + u))` (from `x ≤ u` and `θ_a, 2α(u) ∈ (0, π)`).
+     - Pure double-angle bound (zero Taylor series): with `c = u / (1 + u) ∈ (0, 2 / 5)` (since `u ≤ 629 / 1000 < 2 / 3`), `cos (2 * Real.pi - 4 * α(u)) = cos (4 * α(u)) = 2 * (2 * c ^ 2 - 1) ^ 2 - 1 > -47 / 625 > -1 / 9`. Together with A2 and `contact_corner_angle_ge_alphaD`, every corner `θ ∈ (0, π)` at a degree-5 vertex satisfies `cos θ ≥ -1 / 9`.
+     - Pure algebraic contradiction for adjacent degree-5 vertices on a 4-face: `cos θ_a, cos θ_b ≥ -1 / 9` imply `x, y ≥ (10 * u ^ 2 - 1) / 9`; the exact identity
+       `1 + (10 * u ^ 2 - 1) / 9 - 2 * u = 2 * (5 * u - 4) * (u - 1) / 9 > 0`
+       (valid for all `3 / 5 < u ≤ 629 / 1000 < 4 / 5`) forces `1 + x > 2 * u > 0` and `1 + y > 2 * u > 0`, giving `(1 + x) * (1 + y) > 4 * u ^ 2`, contradicting `(1 + x) * (1 + y) = 4 * u ^ 2`. (No numerical `+0.1823` minimum proof is needed.)
+
+4. **A4 (`no_tri_quad_only_vertex_of_weight_le_five` and local-pattern corollaries)**:
+   - *Prioritized general lemma*: For any active vertex `v` of `M` whose `M.vertexDeg v` incident faces are all strictly convex 3-faces and 4-faces of side cosine `u ∈ (3 / 5, 629 / 1000]` with pairwise vertex inner products `≤ u`, if `(#incident 3-faces at v) + 2 * (#incident 4-faces at v) ≤ 5`, then `False` (since `cos (2 * Real.pi / 5) = (√5 - 1) / 4 < 3 / 8 < u / (1 + u)` gives `5 * α(u) < 2 * Real.pi`, contradicting A2).
+   - *Corollaries*: No active vertex of `M` has incident face-size multiset `(5; 3,3,3,3,3)`, `(4; 3,3,3,3)`, `(4; 3,3,3,4)`, or `(3; 3,4,4)` (and, combined with A1, every degree-3 vertex has either `(3; 4,4,4)` or at least one incident face of size `≥ 5`).
+
+### Sub-Phase `M6b`: Mandatory Interval Split at `2π / 7` & Optional Hexagon Rattler Capacity
+
+1. **B1 (`tammes17_interval_split_two_pi_div_seven` — Mandatory)**:
    - *Reused asset*: `face_perimeter_lt_two_pi` (`GlobalOpt/RattlerFaces.lean`).
-   - *Target*: Prove the clean dichotomy:
-     - **Upper regime (`2 * Real.pi / 7 ≤ tammes17`)**: every face of `M` has `faceLen M d ≤ 6` (unconditional `m ≤ 6` on `[2π/7, arccos(3/5))`).
-     - **Narrow lower regime (`tammes17 < 2 * Real.pi / 7`)**: `Real.cos (2 * Real.pi / 7) < uOpt17 ∧ uOpt17 ≤ Danzer17.uD` (`0.3382°` band; M5 Fallback 1 `m ≤ 7` preserved here unless B2 succeeds).
-2. **B3 (`convex_hexagon_at_most_one_rattler`)**:
-   - *Reused asset*: `convex_quad_no_rattler` (`ContactGeom.lean:901`), `convex_pentagon_no_rattler` (`ContactGeom.lean:1090`), `rattler_mem_unique_six_or_seven_face` (`RattlerFaces.lean`).
-   - *Target*: Prove that every strictly convex spherical 6-gon face of side `≥ tammes17` contains at most 1 rattler in its open interior (and derive the corresponding active-vertex lower bound in terms of `f_6, f_7`). If blocked within budget, preserve M5 Fallback 2 cleanly without delaying `M6a`/`M6c`.
+   - *Target*: Prove the exact dichotomy on the same common witness `p` and map `M`:
+     - **Upper regime (`2 * Real.pi / 7 ≤ tammes17`)**: every face of `M` has `faceLen M d ≤ 6` (unconditional `m ≤ 6` on `[2π / 7, arccos(3 / 5))`).
+     - **Narrow lower regime (`tammes17 < 2 * Real.pi / 7`)**: `Real.cos (2 * Real.pi / 7) < uOpt17 ∧ uOpt17 ≤ Danzer17.uD` (`0.3382°` band; M5 Fallback 1 `m ≤ 7` preserved here).
+   - *Epistemic note*: Do **not** conflate the `~83.4%` angular-interval-width split with graph-count or compute reduction. Note also that no SDP upper bound can ever eliminate 7-gons (even an upper bound `< 2π / 7` would only eliminate the *upper* distance regime, leaving `[d_D, 2π / 7)` where `7d < 2π` permits 7-gons).
 
-### Sub-Phase `M6c`: Aggregate Inequalities and Bounded Pruning Measurement Pilot (P1)
+2. **B3 (`convex_hexagon_at_most_one_rattler` — Optional, Unproved)**:
+   - *Full exact hypotheses*: Let `v : Fin 6 → UnitSphere` be 6 pairwise distinct unit-sphere vertices forming a `StrictlyConvexSphPoly`, with all 6 boundary edge lengths equal to the same contact distance `d` (`⟪v i, v (i + 1)⟫ = u = Real.cos d`), all pairwise distances among the 6 vertices `≥ d` (`⟪v i, v j⟫ ≤ u` for `i ≠ j`), and `d` in the proved Tammes 17 search interval (`Real.arccos Danzer17.uD ≤ d < Real.arccos (3 / 5)`). Suppose `r₁, r₂ : UnitSphere` both lie strictly inside the open 6-gon (`faceOpenSet`), satisfy `⟪r₁, v i⟫ ≤ u` and `⟪r₂, v i⟫ ≤ u` for all `i : Fin 6`, and satisfy `⟪r₁, r₂⟫ ≤ u` (pairwise distance `≥ d`).
+   - *Candidate conclusion*: `False`.
+   - *Execution discipline*: B3 is currently **unproved**. A bounded numerical counterexample search may be prioritized before committing heavy Lean proof effort. If B3 is false or unproved within budget, cleanly preserve **M5 Fallback 2** without blocking `M6a`–`M6c`.
 
-1. **C1 (`activeMap_euler_degree_face_identities`, `rhombus_area_ge_two_tri_area`, `activeMap_tri_rhom_area_bound`)**:
-   - *Target*: Prove the exact integer Euler/degree/face linear identities (`2F = 4 + 2n - n_3 + n_5`, `2f_6 + 3f_7 + f_5 - f_3 = n - 8 + n_3 - n_5`) and the spherical rhombus area lower bound `Area(◇) ≥ 2 * A_3(uOpt17)` (giving `f_3 + 2 * f_4 ≤ 32`).
-2. **Bounded measurement pilot (`≤ 1` CPU-hour, small `n = 9..14` only)**:
-   - Implement an independent filter (`scripts/independent_class_filter_m6.c`) checking ONLY the Lean-proved `M6a`–`M6c` conditions on `plantri` streams for small `n = 9..14` (both `m ≤ 6` and `m ≤ 7` regimes).
-   - Verify Danzer `N = 17` (`X_D`) passes the filter with zero false rejections.
-   - Record **measured** surviving counts and pruning ratios per stratum (never extrapolating `m ≤ 6` budgets onto `m ≤ 7`).
+### Sub-Phase `M6c`: Corrected `ℤ` Euler Identities, Optional Area Bound, and Bounded Measurement Pilot
 
-### Sub-Phase `M6d`: Decision Gate (B2 / D1 / M2 Interface) (P2 — Conditional)
+1. **C1a (`activeMap_euler_degree_face_identities` — Mandatory, stated over `ℤ`)**:
+   - *Base relations (in `ℤ`, never `Nat` truncated subtraction)*:
+     - `n = n3 + n4 + n5`
+     - `2 * E = 3 * n3 + 4 * n4 + 5 * n5`
+     - `2 * E = 3 * f3 + 4 * f4 + 5 * f5 + 6 * f6 + 7 * f7`
+     - `F = f3 + f4 + f5 + f6 + f7`
+     - `n - E + F = 2`
+   - *Derived exact `ℤ` identities*:
+     - `2 * F = 4 + 2 * n - n3 + n5`
+     - `2 * f6 + 3 * f7 + f5 - f3 = n3 - n5 - 8`
+     - `3 * f3 + 2 * f4 + f5 - f7 = 12 + 2 * n4 + 4 * n5`
+   - *Bug-correction record*: The earlier draft (`d758c48`) contained erroneous formulas (`2*f6 + 3*f7 + f5 - f3 = n - 8 + n3 - n5` and `3*f3 + 2*f4 + f5 - f7 = 12 - 2*n3 - n4 + n5`) that evaluated to `9 ≠ -8` and `-1 ≠ 46` on Danzer's configuration, falsely excluding it. All three corrected `ℤ` identities pass Danzer's configuration (`38`, `-8`, `46`) identically.
 
-Based strictly on the measured `M6c` pilot counts:
-1. **Track B2 (Optional)**: If `m = 7` strata in the `0.3382°` band `[arccos uD, 2π/7)` dominate projected M2 cost, evaluate/formalize narrow-band 7-gon elimination via perimeter-deficit (`2π - 7d < 2.368°`) and hemisphere/cap-area packing (strictly forbidding the refuted arbitrary-triangle area bound and unproved `5.066 sr` estimate).
-2. **Track D1 (Optional)**: If interval B&B in the upper `m ≤ 6` regime `[2π/7, arccos(3/5))` is the bottleneck, reuse existing `LeanGeodesy` `BVCert8` (`d_3 = 8, d_2 = 16`) unmodified to tighten `d_hi` from `53.13°` to `~51.7°`. Do **NOT** implement a `d = 13` SDP verifier (`BVCert13`) in M6.
-3. **Track E (M2 Redesign Input)**: Deliver a concrete specification for revising `M2-contact-graphs-17.md` (separating filter soundness from enumerator completeness, forbidding unsound partial-graph pruning, and scoping M2 strictly to `tammes17 = Real.arccos Danzer17.uD`).
+2. **C1b (`rhombus_area_ge_two_tri_area` & `activeMap_tri_rhom_area_bound` — Optional)**:
+   - *Target*: Prove `Area(◇) ≥ 2 * A_3(uOpt17)` along `(1 + x) * (1 + y) = 4 * u ^ 2` for `x, y ≤ u`, yielding `f_3 + 2 * f_4 ≤ 32` (Danzer `N = 17` regression check: `30 ≤ 32`). If deferred or blocked within budget, omit from the mandatory core without blocking `M6c`.
 
-## Mathematical success conditions
+3. **Bounded Measurement Pilot (`n = 9..14`, `≤ 1` CPU-hour — Mandatory)**:
+   - *Input parity*: Run the baseline M5 filter (`independent_class_filter.c`) and the new M6 filter (`independent_class_filter_m6.c`) on the **exact same `plantri` input stream** for every stratum.
+   - *Stratification*: Report results stratified by `(n, face_size_bound ∈ {m ≤ 6, m ≤ 7}, rattler_count k = 17 - n)` for `n ∈ {9, 10, 11, 12, 13, 14}`.
+   - *Ablation*: Report **individual** pass counts for each newly proved condition (A1, A3, A4, C1a, plus optional C1b/B3 if proved) AND **combined** pass counts.
+   - *Completeness of strata & timing separation*: Explicitly label every stratum as either `COMPLETED` or `BUDGET_TRUNCATED`, and report **pass counts** separately from **generation CPU time** and **filter CPU time**.
+   - *Strict analytical prohibitions*:
+     - Do **NOT** treat post-filter reduction as generator-time pruning reduction.
+     - Do **NOT** extrapolate `N = 17` compute budgets from the `n ≤ 14` pilot.
+     - Explicitly separate **filter soundness** (proved in Lean) from **enumerator completeness** (unproved for `plantri`; addressed in M2).
+   - *Proved-condition-to-filter mapping table*: The pilot report must include an explicit 1-to-1 mapping table linking each filter predicate in `independent_class_filter_m6.c` to its exact Lean theorem name in `TammesContactGraphs`, with **zero** unproved filter rules.
+   - *Regression check*: Confirm Danzer's `N = 17` contact graph passes `independent_class_filter_m6.c` and every Lean-proved condition.
 
-ALL of the following kernel-verified in Lean 4 (`v4.35.0`) on `[propext, Classical.choice, Quot.sound]` (`0` `sorry`, `0` `native_decide`, `0` hygiene violations):
-1. **SC1 (`M6a` core)**: `AdmissibleL17Pruned` extends `AdmissibleL17` on the **same single witness `p` and active map `M`**, incorporating A1 (`≤ 1` triangle at deg-3), A2 (`vertex_angle_sum = 2π`), A3 (`no_adjacent_deg5_in_rhombus`, `θ_rhom ≤ 2α`), and A4 (forbidding `(5; 3^5)`, `(4; 3^4)`, `(4; 3^3 4)`, `(3; 3,4,4)`).
-2. **SC2 (`M6b` interval split)**: `tammes17_interval_split_two_pi_div_seven` proves `m ≤ 6` on `[2π/7, arccos(3/5))` and traps any `m = 7` witness inside `[arccos uD, 2π/7)`.
-3. **SC3 (`M6c` aggregate bounds + positive control + pilot)**: C1 identities proved in Lean, Danzer `N = 17` verified as a positive control (passes all proved conditions), and bounded small-`n` (`n ≤ 14`) pruning counts measured cleanly with zero unproved filter rules.
-4. **SC4 (Fallback discipline)**: Any unproved optional target (`B3` 6-gon rattler cap, `B2` narrow-band 7-gon elimination, `D1` `BVCert8`) cleanly preserves M5 Fallbacks 1–3 with zero unproved candidate deletion.
+### Sub-Phase `M6d`: Explicit Human Approval Gate (Not Auto-Started)
+
+After `M6a`–`M6c` complete and the bounded pilot report is delivered, **stop and present findings to the human requester**. `M6d` must **NOT** be auto-started without explicit human approval. Options at the gate:
+1. **Track B2 (Conditional Research Hypothesis — Optional, NOT mandatory)**: Evaluate whether narrow-band 7-gon elimination on `[d_D, 2π / 7)` is worth pursuing. Any B2 proof attempt must explicitly address: (a) general strictly convex spherical polygons with perimeter near `2π` need NOT have area near `2π` (spherical lunes/digons), so equilateral side lengths, vertex separation `≥ d`, and additional geometric hypotheses are strictly required; (b) a 7-gon face can contain internal rattlers, so remaining `10` points must NOT be assumed to lie outside the 7-gon; (c) the refuted arbitrary-triangle area bound and numerical `5.066 sr` estimate remain strictly forbidden.
+2. **Track D1 (Optional)**: Only if upper-regime `[2π / 7, arccos(3 / 5))` interval B&B is identified as a bottleneck, reuse existing `LeanGeodesy` `BVCert8` (`d_3 = 8, d_2 = 16`) unmodified. Do **NOT** implement a `d = 13` SDP verifier (`BVCert13`).
+3. **Track E (M2 Redesign Input)**: Deliver a concrete specification for revising `M2-contact-graphs-17.md` targeting `tammes17 = Real.arccos Danzer17.uD`.
+
+## Mathematical Success Conditions
+
+ALL mandatory criteria (**SC1–SC4**) must be kernel-verified in Lean 4 (`v4.35.0`) on `[propext, Classical.choice, Quot.sound]` (`0` `sorry`, `0` `native_decide`, `0` hygiene violations):
+
+1. **SC1 (Integrated Completeness on ONE Common Witness & Map)**:
+   Define `AdmissibleL17Pruned : (Fin 17 → UnitSphere) → Prop` asserting that **ONE single active contact map `M`** simultaneously satisfies all M5 conditions of `AdmissibleL17` PLUS all mandatory M6 conditions (**A1** neighbor-edge bound & `≤ 1` incident 3-face at deg-3, **A2** `RotPolarOrdered` & vertex angle sum `= 2π`, **A3** rhombus Gram identity, `θ_rhom ≤ 2α`, & `no_adjacent_deg5_in_rhombus`, **A4** `no_tri_quad_only_vertex_of_weight_le_five` & its 4 pattern corollaries, **B1** `2π / 7` interval split, and **C1a** corrected `ℤ` Euler identities), and prove ALL THREE headline theorems:
+   - `admissibleL17Pruned_of_minEdgeOptimal17 : ∀ p : Fin 17 → UnitSphere, IsMinEdgeOptimal17 p → AdmissibleL17Pruned p`
+   - `admissibleL17Pruned_implies_admissibleL17 : ∀ p : Fin 17 → UnitSphere, AdmissibleL17Pruned p → AdmissibleL17 p`
+   - `tammes17_m6_integrated_completeness : ∃ p : Fin 17 → UnitSphere, IsMinEdgeOptimal17 p ∧ AdmissibleL17Pruned p`
+2. **SC2 (Mechanical Statement Matching under `AGENTS.md` B.1)**:
+   Satisfy the B.1 mechanical statement-matching protocol specified below (locked trusted statements, recorded SHA-256 hash, CI type-equality check via `Iff.rfl` / exact definitional match, and passing negative-control mutation test).
+3. **SC3 (Danzer Regression Test & Bounded `M6c` Measurement Pilot)**:
+   Danzer `N = 17` (`X_D`) passes all Lean-proved M6 conditions (regression test only, not a proof of soundness) and `independent_class_filter_m6.c`; bounded `n = 9..14` (`≤ 1` CPU-hour) pilot completed with identical-stream baseline vs. M6 comparison, stratification, ablation, completed-vs-truncated status, and 1-to-1 theorem-to-filter mapping table.
+4. **SC4 (Mandatory vs. Optional Separation & Fallback Discipline)**:
+   Optional targets (**B3** 6-gon rattler capacity, **C1b** rhombus-area bound, **B2** narrow-band 7-gon hypothesis, **D1** `BVCert8`) are cleanly separated from the mandatory core; any unproved optional target cleanly preserves M5 Fallbacks 1–3 with zero unproved candidate deletion.
+
+## Mechanical Statement Matching Design (`AGENTS.md` Section B.1)
+
+*Design only in this DRAFT; implementation files in `TammesContactGraphs` will be created only after M6 is approved (`Status: READY`).*
+
+1. **Pre-Execution Lock**: Before execution begins (at `READY` approval), lock the exact Lean types, hypotheses, and definitions of the M6 headline theorems (`admissibleL17Pruned_of_minEdgeOptimal17`, `admissibleL17Pruned_implies_admissibleL17`, `tammes17_m6_integrated_completeness`, and the core A1–A4 / B1 / C1a statement signatures) in a dedicated trusted statement file (e.g., `TammesContactGraphs/GlobalOpt/M6TrustedStatements.lean`) and record its **SHA-256 hash** in the mission approval / verification record.
+2. **Draft Trusted Statement Signatures**:
+   ```lean
+   -- Locked headline theorem types (schematic draft; exact namespaces/predicates
+   -- to be frozen verbatim upon M6 approval before implementation begins):
+   def Trusted_admissibleL17Pruned_of_minEdgeOptimal17 : Prop :=
+     ∀ p : Fin 17 → UnitSphere, IsMinEdgeOptimal17 p → AdmissibleL17Pruned p
+
+   def Trusted_admissibleL17Pruned_implies_admissibleL17 : Prop :=
+     ∀ p : Fin 17 → UnitSphere, AdmissibleL17Pruned p → AdmissibleL17 p
+
+   def Trusted_tammes17_m6_integrated_completeness : Prop :=
+     ∃ p : Fin 17 → UnitSphere, IsMinEdgeOptimal17 p ∧ AdmissibleL17Pruned p
+   ```
+   *(All helper predicates referenced by `AdmissibleL17Pruned`—specifically the A1–A4, B1, and C1a field definitions over `ℤ` and `ℝ`—must also be defined or frozen inside the trusted statement module so that weakening a predicate definition is caught by the hash lock.)*
+3. **Mechanical CI Check**: A dedicated check file (`scripts/CheckM6StatementMatch.lean`, run in GitHub Actions CI) imports both the locked trusted file and the implementation module and verifies exact type equality via `Iff.rfl` (e.g., `example : (<ImplType>) ↔ (<TrustedType>) := Iff.rfl`, plus `example : Trusted_... := impl_...`), while CI verifies that the SHA-256 of `M6TrustedStatements.lean` matches the approved hash verbatim.
+4. **Mandatory Negative Control**: CI / `unittest` includes an automated negative-control test that copies `CheckM6StatementMatch.lean` into a temporary check with a mutated hypothesis or conclusion (e.g., weakening `AdmissibleL17Pruned` or altering a constant in the `ℤ` Euler identity) and asserts that `lake env lean` **fails** with a non-zero exit code.
+5. **Anti-Tampering Rule**: Post-hoc copying of implementation statements into the trusted statement file is strictly prohibited; any change to the locked trusted statement file constitutes a material change under `AGENTS.md` section C requiring re-audit.
 
 ## Verification
 
-- `lake build TammesContactGraphs` (`LEAN_NUM_THREADS=2`), `#print axioms` audit (extending `scripts/AxiomsM5.lean` or adding `scripts/AxiomsM6.lean`), and `scripts/check_lean_hygiene.py` (`0` violations).
-- Positive-control test confirming Danzer's `N = 17` contact graph satisfies every new Lean-proved condition and passes `independent_class_filter_m6.c`.
+- `lake build TammesContactGraphs` (`LEAN_NUM_THREADS=2`), `#print axioms` audit (`scripts/AxiomsM6.lean` + existing `scripts/Axioms.lean` / `scripts/AxiomsM5.lean`), and `scripts/check_lean_hygiene.py` (`0` violations).
+- `AGENTS.md` B.1 mechanical statement-match check (`scripts/CheckM6StatementMatch.lean` + SHA-256 hash check + negative-control mutation test).
+- Danzer `N = 17` (`X_D`) regression test on Lean-proved conditions and `independent_class_filter_m6.c`.
 - Independent GitHub Actions CI run on the implementation PR.
 
-## Stop conditions & Resource Budgets
+## Stop Conditions & Compute Resource Budgets
 
-- **Lean formalization (`M6a`–`M6c`)**: Bounded build cycles (e.g., `≤ 40` cycles for `M6a`, `≤ 40` for `M6b/c`), `LEAN_NUM_THREADS=2`, no unbounded `maxHeartbeats` escalation.
-- **Measurement pilot (`M6c`)**: Strictly `n ≤ 14`, `≤ 1` CPU-hour inside the locked shared cgroup / measured environment; **0** large-scale `n = 15..17` enumeration.
-- **Stop and report** immediately if: (a) any candidate prohibition fails the Danzer `N = 17` positive control, (b) `B3` or `B2` hits a geometric blocker (invoke M5 Fallbacks 1–2 and continue with proved conditions), or (c) `M6a`–`M6c` are complete and ready for `M6d` gate review.
+All M6 Stage 0 compute budgets are framed in **cumulative CPU-hours** consistent with the shared **10.0 CPU-hour** Stage 0 cap (`36,000 s` total; current recorded Linux snapshot `1.4146 CPU-hours`, leaving substantial headroom; separate macOS/CI telemetry logged distinctly):
+
+- **Lean formalization (`M6a`–`M6c`)**: Hard cumulative cap **`≤ 4.0` CPU-hours** across `M6a`–`M6c` (with `LEAN_NUM_THREADS=2` and no unbounded `maxHeartbeats` escalation). Avoid overly rigid per-checkpoint build-cycle caps so autonomous trial-and-error in Lean is not prematurely aborted; log soft progress checkpoints at `M6a`, `M6b`, and `M6c` completion.
+- **Measurement pilot (`M6c`)**: Hard cap **`≤ 1.0` CPU-hour**, strictly `n = 9..14` only; **zero** `n = 15..17` enumeration.
+- **Combined M6 Stage 0 cap**: **`≤ 5.0` CPU-hours** total (`4.0` Lean + `1.0` pilot), remaining strictly within the shared `10.0` CPU-hour Stage 0 cap.
+- **Stop and report immediately** if:
+  1. Any candidate pruning condition fails the Danzer `N = 17` regression check (unless explicitly scoped to strict `d > d_D`, which M6 does not use),
+  2. Optional `B3` or `C1b` hits a mathematical counterexample or exceeds its budgeted exploration window (invoke M5 Fallback 2 / omit optional condition and proceed with the mandatory core),
+  3. Cumulative M6 CPU approaches the `4.0` CPU-hour Lean cap or `1.0` CPU-hour pilot cap, or
+  4. `M6a`–`M6c` are complete and ready for the **`M6d` human approval gate** (do **not** auto-start `M6d`).
 
 ## Constraints
 
-- **Status: DRAFT**: Do **NOT** start M6 Lean implementation or pilot execution until an independent Audit Agent reviews and approves this mission and transitions it to `Status: READY`.
-- **Prohibited in M6**: Do not modify M2, M3, M4, or M5 mission texts or approved hashes; do not reuse the refuted triangle-area bound (`Area(Δ) ≥ A_3(t_D)`) or treat numerical `5.066 sr` as proved; do not implement a `d = 13` SDP verifier; do not run full `N = 17` enumeration; do not delete any search candidate via unproved conditions.
+- **Status: DRAFT**: Do **NOT** start M6 Lean implementation, trusted-statement creation in `TammesContactGraphs`, or pilot execution until an independent Audit Agent reviews and approves this mission and transitions it to `Status: READY`.
+- **Prohibited in M6**: Do not modify M2, M3, M4, or M5 mission texts or approved hashes; do not reuse the `d758c48` buggy Euler identities, the refuted arbitrary-triangle area bound (`Area(Δ) ≥ A_3(t_D)`), or the unproved `5.066 sr` numerical estimate; do not assume general perimeter-near-`2π` polygons have area near `2π` or that 7-gons contain no rattlers; do not implement a `d = 13` SDP verifier; do not run `n = 15..17` enumeration; do not delete any search candidate via unproved conditions; do not copy implementation statements post-hoc into the B.1 trusted statement file.
